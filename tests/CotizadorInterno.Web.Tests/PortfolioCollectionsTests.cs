@@ -30,7 +30,11 @@ public sealed class PortfolioCollectionsTests
         var service = Service(repo, new Mail());
         var page = await service.PageAsync("compania", 2, 50, "client", false, default);
         Assert.Equal(117, page.Total); Assert.Equal(50, page.Items.Count); Assert.Equal(3, page.Pages);
+        Assert.Equal(page.Items.Select(r => r.RecordId), repo.StageInvoiceIds);
+        Assert.Single(page.CollectionStages);
+        Assert.Equal("second", page.CollectionStages[page.Items[0].RecordId].Kind);
         Assert.Empty((await service.PageAsync("unmatched", 50, 50, null, false, default)).Items);
+        Assert.Empty(repo.StageInvoiceIds);
         Assert.Equal(1, (await service.PageAsync("7504", 1, 50, null, false, default)).Total);
     }
     [Fact] public async Task ConcurrentAndRepeatedSendHappensOnceWithPdfAndEditableRecipients()
@@ -98,6 +102,14 @@ public sealed class PortfolioCollectionsTests
     private sealed class FakeRepo(BillingInvoiceRowDto[] rows) : IPortfolioCollectionsRepository
     {
         public ConcurrentDictionary<Guid, string> Events { get; } = new(); public BillingInvoiceRowDto[]? FreshRows; public bool FailCompletion; public string? Saved;
+        public string[] StageInvoiceIds { get; private set; } = [];
+        public Task<IReadOnlyDictionary<string, CollectionStage>> GetCollectionStagesAsync(IEnumerable<string> invoiceIds, CancellationToken ct)
+        {
+            StageInvoiceIds = invoiceIds.ToArray();
+            var stages = new Dictionary<string, CollectionStage>();
+            if (StageInvoiceIds.Length > 0) stages[StageInvoiceIds[0]] = new("second", DateTimeOffset.UtcNow);
+            return Task.FromResult<IReadOnlyDictionary<string, CollectionStage>>(stages);
+        }
         public Task<CollectionSnapshot> GetCollectionSnapshotAsync(bool refresh = false, string? clientId = null, CancellationToken ct = default) => Task.FromResult(new CollectionSnapshot(clientId is null ? rows : (FreshRows ?? rows).Where(r => r.ClientId == clientId).ToArray(), DateTimeOffset.UtcNow));
         public Task<CollectionContact> GetCollectionContactAsync(string id, string name, CancellationToken ct) => Task.FromResult(new CollectionContact(id, name, "billing@example.com", "billing@example.com", "", new[] { "billing@example.com" }));
         public Task SaveCollectionContactAsync(string id, string additional, CancellationToken ct) { Saved = additional; return Task.CompletedTask; }

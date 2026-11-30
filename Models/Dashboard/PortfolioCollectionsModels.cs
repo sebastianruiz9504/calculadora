@@ -1,6 +1,7 @@
 namespace CotizadorInterno.Web.Models.Dashboard;
 
-public sealed record PortfolioPage(IReadOnlyList<BillingInvoiceRowDto> Items, int Page, int PageSize, int Total, int Pages, DateTimeOffset RefreshedAt, PortfolioDashboardDto Summary);
+public sealed record PortfolioPage(IReadOnlyList<BillingInvoiceRowDto> Items, int Page, int PageSize, int Total, int Pages, DateTimeOffset RefreshedAt, PortfolioDashboardDto Summary, IReadOnlyDictionary<string, CollectionStage> CollectionStages);
+public sealed record CollectionStage(string Kind, DateTimeOffset SentAt);
 public sealed record CollectionContact(string ClientId, string Name, string Email, string BillingEmail, string CollectionEmail, IReadOnlyList<string> Recipients);
 public sealed record CollectionHistory(string Id, string Kind, string Status, string Author, string Recipients, string Subject, string Message, DateTimeOffset CreatedAt, DateTimeOffset? SentAt);
 public sealed record CollectionHistoryPage(IReadOnlyList<CollectionHistory> Items, bool HasMore, int Page);

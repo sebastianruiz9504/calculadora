@@ -20,6 +20,17 @@ las facturas, los pagos ni los documentos contables.
   resumen. Las gráficas mensuales se cargan al visitar su pestaña.
 - Ventana accesible con historial de 30 entradas por página, observaciones,
   destinatarios editables, plantillas y vista previa del estado de cuenta.
+- Columna **Seguimiento**, entre Cliente y Vertical: Primer correo (azul),
+  Segundo correo (morado), Aviso de suspensión (naranja) y Suspendido (rojo).
+  Refleja el último correo con estado `sent` y fecha de envío; el automático
+  cuenta como primer correo. Sin envíos confirmados muestra «Sin correo enviado».
+  Al pasar el cursor se consulta la fecha y al abrir la factura, el historial.
+  «Suspendido» identifica la notificación enviada; no ejecuta una suspensión.
+- El seguimiento consulta solo los identificadores de la página visible, en
+  lotes de hasta 50, seleccionando seis campos y hasta 100 eventos por consulta.
+  Si hace falta otra lectura, excluye las facturas ya resueltas para no descargar
+  todo su historial. Un correo compartido actualiza todas las facturas incluidas.
+  Después de enviar se recargan las etiquetas sin forzar la lectura de saldos.
 
 ## Esquema de Dataverse
 
@@ -102,7 +113,7 @@ duplicados cuando Microsoft 365 no permite conocer con certeza el resultado.
 Referencias: [Graph sendMail](https://learn.microsoft.com/en-us/graph/api/user-sendmail?view=graph-rest-1.0),
 [operaciones condicionales Dataverse](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/perform-conditional-operations-using-web-api).
 
-## Validación de esta versión
+## Validación inicial (27 de noviembre de 2026)
 
 - 1.170 pruebas .NET, incluidas 22 de cartera: corte, fechas, búsqueda,
   paginación, concurrencia, pagos entre vista previa y envío, notas de crédito,
@@ -118,3 +129,17 @@ Referencias: [Graph sendMail](https://learn.microsoft.com/en-us/graph/api/user-s
   una factura cumpla la condición después de la activación.
 
 Evidencia y reversión: `C:/cwt/artifacts/cartera-cobranza-20261127`.
+
+## Validación de seguimiento (30 de noviembre de 2026)
+
+- 31 pruebas de cartera, incluidas consultas por página, correos compartidos,
+  último envío confirmado, estados inciertos y lectura acotada de historiales.
+- Navegador con Razor y JavaScript reales y datos simulados: cuatro colores,
+  ubicación de la columna, fecha, actualización después de enviar, paginación,
+  búsqueda, móvil y modo oscuro.
+- Lectura de producción: 56 facturas vencidas consultadas en dos lotes,
+  15 etiquetas de primer correo; tres contrastadas con su historial.
+  Consulta de seguimiento: 803 ms en esa ejecución. No se enviaron correos
+  ni se escribieron registros durante esta validación.
+
+Evidencia y reversión: `C:/cwt/artifacts/cartera-etiquetas-20261130`.

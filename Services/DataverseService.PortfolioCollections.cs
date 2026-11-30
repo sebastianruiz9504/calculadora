@@ -15,6 +15,7 @@ public interface IPortfolioCollectionsRepository
     Task<CollectionContact> GetCollectionContactAsync(string clientId, string name, CancellationToken ct);
     Task SaveCollectionContactAsync(string clientId, string additional, CancellationToken ct);
     Task<CollectionHistoryPage> GetCollectionHistoryAsync(string invoiceId, int page, CancellationToken ct);
+    Task<IReadOnlyDictionary<string, CollectionStage>> GetCollectionStagesAsync(IEnumerable<string> invoiceIds, CancellationToken ct);
     Task<bool> TryCreateCollectionEventAsync(Guid id, string invoiceId, string clientId, string kind, string status, string author, string recipients, string subject, string message, IEnumerable<string> invoiceIds, CancellationToken ct);
     Task CompleteCollectionEventAsync(Guid id, string status, CancellationToken ct);
     Task<string?> GetCollectionEventStatusAsync(Guid id, CancellationToken ct);
@@ -25,6 +26,9 @@ public sealed partial class DataverseService : IPortfolioCollectionsRepository
 {
     private const string CollectionEvents = "/api/data/v9.2/cr07a_carteragestions";
     private static readonly ConcurrentDictionary<string, SemaphoreSlim> CollectionGates = new();
+    public Task<IReadOnlyDictionary<string, CollectionStage>> GetCollectionStagesAsync(IEnumerable<string> invoiceIds, CancellationToken ct) =>
+        PortfolioCollectionStageReader.LoadAsync(invoiceIds, (path, token) => CallDataverseAppGetJsonAsync(path, token), ct);
+
     public async Task<CollectionSnapshot> GetCollectionSnapshotAsync(bool refresh = false, string? clientId = null, CancellationToken ct = default)
     {
         var user = _httpContextAccessor.HttpContext?.User;

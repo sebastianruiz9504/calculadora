@@ -20,7 +20,9 @@ public sealed class PortfolioCollectionsService(IPortfolioCollectionsRepository 
         page = Math.Clamp(page, 1, pages);
         var summary = new PortfolioDashboardDto { AsOfDateLabel = PortfolioCollectionRules.Today().ToString("dd/MM/yyyy"), FocusLabel = "Cartera total y vencida", HasData = snapshot.Rows.Count > 0, RecordsCount = snapshot.Rows.Count(r => r.IsOverdue),
             Kpis = new[] { (645250000, "Cloud"), (645250001, "Copiers") }.Select(v => new PortfolioKpiDto { Key = v.Item2.ToLowerInvariant() + "-portfolio", Label = "Cartera " + v.Item2, Hint = "Facturas desde la 7504 sin pago.", Value = snapshot.Rows.Where(r => r.VerticalOptionValue == v.Item1).Sum(r => r.NetTotalInvoice), SecondaryLabel = "Vencidas sin pago", SecondaryValue = snapshot.Rows.Where(r => r.IsOverdue && r.VerticalOptionValue == v.Item1).Sum(r => r.NetTotalInvoice).ToString("C0", System.Globalization.CultureInfo.GetCultureInfo("es-CO")) }).ToArray() };
-        return new(filtered.Skip((page - 1) * size).Take(size).ToArray(), page, size, filtered.Length, pages, snapshot.RefreshedAt, summary);
+        var items = filtered.Skip((page - 1) * size).Take(size).ToArray();
+        var stages = await repository.GetCollectionStagesAsync(items.Select(r => r.RecordId), ct);
+        return new(items, page, size, filtered.Length, pages, snapshot.RefreshedAt, summary, stages);
     }
     public async Task<CollectionDetail> DetailAsync(string invoiceId, CancellationToken ct)
     {

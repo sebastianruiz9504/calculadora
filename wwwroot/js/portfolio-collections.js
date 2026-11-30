@@ -8,6 +8,11 @@
     const money = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
     const date = value => value ? new Date(value).toLocaleString('es-CO', { timeZone: 'America/Bogota', dateStyle: 'medium', timeStyle: 'short' }) : '';
     const escape = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function stageMarkup(stage) {
+        const labels = { first: 'Primer correo', second: 'Segundo correo', warning: 'Aviso de suspensión', suspension: 'Suspendido' };
+        const label = stage && labels[stage.kind];
+        return label ? `<span class="collection-stage collection-stage--${stage.kind}" title="${escape(`Último correo enviado: ${date(stage.sentAt)}`)}">${label}</span>` : '<span class="collection-stage-empty">Sin correo enviado</span>';
+    }
     let page = 1, pages = 1, timer, abort, seq = 0, selected = '', detail, historyPage = 1, dialogSeq = 0, previewSeq = 0;
     let lastKey = '', lastTime = 0, sending = false, noteId, sendId, statementVersion = '';
     function status(id, message, error = false) { $(id).textContent = message || ''; $(id).classList.toggle('collection-error', error); }
@@ -34,7 +39,7 @@
             const data = await api(`Page?${new URLSearchParams({ q, page, pageSize: size, sort, refresh })}`, { signal: abort.signal });
             if (version !== seq) return;
             page = data.page; pages = data.pages; lastKey = JSON.stringify([q, page, size, sort]); lastTime = Date.now();
-            $('portfolioUnpaidBody').innerHTML = data.items.length ? data.items.map(r => `<tr data-invoice="${escape(r.recordId)}"><td><button type="button" class="collection-invoice">${escape(r.invoiceNumber)}</button></td><td>${escape(r.clientName)}<small class="collection-muted d-block">${escape(r.companyTaxId)}</small></td><td>${escape(r.verticalLabel)}</td><td>${escape(r.contractTypeLabel)}</td><td>${escape(r.dueDateDisplay)}</td><td class="text-center"><span class="collection-days">${r.ageDays} días</span></td><td class="text-end">${escape(money.format(r.netTotalInvoice))}</td></tr>`).join('') : '<tr><td colspan="7">No hay facturas vencidas que coincidan con la búsqueda.</td></tr>';
+            $('portfolioUnpaidBody').innerHTML = data.items.length ? data.items.map(r => `<tr data-invoice="${escape(r.recordId)}"><td><button type="button" class="collection-invoice">${escape(r.invoiceNumber)}</button></td><td>${escape(r.clientName)}<small class="collection-muted d-block">${escape(r.companyTaxId)}</small></td><td>${stageMarkup(data.collectionStages?.[r.recordId.toLowerCase()])}</td><td>${escape(r.verticalLabel)}</td><td>${escape(r.contractTypeLabel)}</td><td>${escape(r.dueDateDisplay)}</td><td class="text-center"><span class="collection-days">${r.ageDays} días</span></td><td class="text-end">${escape(money.format(r.netTotalInvoice))}</td></tr>`).join('') : '<tr><td colspan="8">No hay facturas vencidas que coincidan con la búsqueda.</td></tr>';
             const start = data.total ? (page - 1) * data.pageSize + 1 : 0, end = Math.min(page * data.pageSize, data.total);
             $('portfolioResultsCount').textContent = `${start}–${end} de ${data.total} facturas`;
             $('collectionPageLabel').textContent = `Página ${page} de ${pages}`;
@@ -132,7 +137,9 @@
         sending = true; $('collectionSend').disabled = $('collectionClose').disabled = true; status('collectionDialogStatus', 'Verificando saldos y enviando correo…');
         try {
             const result = await api('Send', { data: { requestId: sendId, invoiceId: selected, template: $('collectionTemplate').value, recipients: $('collectionRecipients').value, additionalRecipients: $('collectionAdditional').value, saveAdditionalRecipients: $('collectionSaveRecipients').checked, subject: $('collectionSubject').value, message: $('collectionMessage').value, statementVersion } });
-            status('collectionDialogStatus', result.message, result.status !== 'sent'); await refreshHistory();
+            status('collectionDialogStatus', result.message, result.status !== 'sent');
+            if (result.status === 'sent') { lastTime = 0; await Promise.all([refreshHistory(), load()]); }
+            else await refreshHistory();
             // Keep the same operation ID: another click or network retry cannot duplicate this email.
             $('collectionSend').textContent = result.status === 'sent' ? 'Correo enviado' : 'Envío registrado · revisar historial';
         } catch (error) { status('collectionDialogStatus', error.message, true); $('collectionSend').disabled = false; }
