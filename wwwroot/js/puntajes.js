@@ -180,7 +180,7 @@
             return line;
         }
 
-        line.costUnit = line.upgrade ? toNumber(line.costUnit, 0) : roundMoney(Math.max(toNumber(line.costUnit, 0), 0));
+        line.costUnit = Math.max(toNumber(line.costUnit, 0), 0);
         line.marginPercent = roundMoney(toNumber(line.marginPercent, 0));
         line.contractMonths = normalizePositiveInteger(line.contractMonths, 12);
         line.quantity = normalizePositiveInteger(line.quantity, 1);

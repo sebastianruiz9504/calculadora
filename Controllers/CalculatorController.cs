@@ -2063,7 +2063,7 @@ public sealed class CalculatorController : Controller
         var contractKindCode = ResolveProvisioningContractKindCode(aprovisionamiento);
         var contractKindLabel = ResolveProvisioningContractKindLabel(contractKindCode, aprovisionamiento);
         var isNewBusinessContract = contractKindCode == ProvisioningContractKindNewBusinessValue;
-        var contractValue = RoundWholeNumber(resultado is { VentaTotalAnual: > 0m }
+        var contractValue = Round2(resultado is { VentaTotalAnual: > 0m }
             ? resultado.VentaTotalAnual
             : resultado?.VentaTotal ?? 0m);
         var normalizedScenarioStartDate = NormalizeDateLikeValue(scenario?.StartDate);
@@ -2074,12 +2074,12 @@ public sealed class CalculatorController : Controller
             ProductoId = item.ProductoId?.Trim() ?? "",
             ProductoNombre = item.ProductoNombre?.Trim() ?? "",
             Cantidad = Round2(item.Cantidad),
-            Number = Round2(item.Number),
-            CostoUnd = item.Upgrade is null ? Round2(item.CostoUnd) : item.CostoUnd,
+            Number = item.Number,
+            CostoUnd = item.CostoUnd,
             VentaUnd = Round2(item.VentaUnd),
             MargenPorcentaje = Round2(item.MargenPorcentaje),
             DuracionMeses = item.DuracionMeses,
-            SuggestedRetailPrice = Round2(item.SuggestedRetailPrice),
+            SuggestedRetailPrice = item.SuggestedRetailPrice,
             Upgrade = item.Upgrade,
             Acelerador = Round2(item.Acelerador),
             VentaMensual = Round2(item.VentaMensual),
@@ -2142,14 +2142,14 @@ public sealed class CalculatorController : Controller
             },
             resultado = resultado is null ? null : new
             {
-                puntaje = RoundWholeNumber(resultado.Puntaje),
-                comision = RoundWholeNumber(resultado.Comision),
+                puntaje = resultado.Puntaje,
+                comision = resultado.Comision,
                 prorrateoDias = resultado.ProrrateoDias,
-                prorrateoFactor = RoundWholeNumber(resultado.ProrrateoFactor),
+                prorrateoFactor = resultado.ProrrateoFactor,
                 prorrateoTexto = resultado.ProrrateoTexto?.Trim() ?? "",
-                ventaMensualTotal = RoundWholeNumber(resultado.VentaMensualTotal),
-                ventaTotal = RoundWholeNumber(resultado.VentaTotal),
-                ventaTotalAnual = RoundWholeNumber(resultado.VentaTotalAnual),
+                ventaMensualTotal = resultado.VentaMensualTotal,
+                ventaTotal = resultado.VentaTotal,
+                ventaTotalAnual = resultado.VentaTotalAnual,
                 cr07a_contractvalue = contractValue
             },
             descriptionText,
@@ -2184,17 +2184,18 @@ public sealed class CalculatorController : Controller
                 productoNombre = item.ProductoNombre,
                 esUpgrade = item.Upgrade is not null,
                 upgrade = item.Upgrade,
-                // The Power Automate trigger schema expects integers for these fields.
+                // The flow accepts JSON numbers. Only counts remain integers;
+                // monetary values must also survive the structured line payload.
                 cantidad = RoundWholeNumber(item.Cantidad),
-                number = RoundWholeNumber(item.Number),
-                costoUnd = RoundWholeNumber(item.CostoUnd),
-                ventaUnd = RoundWholeNumber(item.VentaUnd),
-                margenPorcentaje = RoundWholeNumber(item.MargenPorcentaje),
+                number = item.Number,
+                costoUnd = item.CostoUnd,
+                ventaUnd = item.VentaUnd,
+                margenPorcentaje = item.MargenPorcentaje,
                 duracionMeses = item.DuracionMeses,
-                suggestedRetailPrice = RoundWholeNumber(item.SuggestedRetailPrice),
+                suggestedRetailPrice = item.SuggestedRetailPrice,
                 acelerador = item.Acelerador,
-                ventaMensual = RoundWholeNumber(item.VentaMensual),
-                ventaTotal = RoundWholeNumber(item.VentaTotal),
+                ventaMensual = item.VentaMensual,
+                ventaTotal = item.VentaTotal,
                 tieneIva = item.TieneIva,
                 tipo = item.Tipo,
                 requiereProrrateo = item.RequiereProrrateo,
@@ -2218,17 +2219,14 @@ public sealed class CalculatorController : Controller
         IReadOnlyList<ProvisioningFlowLinePayload> lineItems,
         string dealTypeLabel)
     {
-        var hasUpgrades = lineItems.Any(line => line.Upgrade is not null);
         var description = BuildProvisioningDescriptionText(
             BuildProvisioningDescriptionHeader(cliente, aprovisionamiento, scenario, resultado, dealTypeLabel),
-            hasUpgrades
-                ? SerializeDetailedProvisioningLines(lineItems)
-                : BuildProvisioningLineItemsMarkdownTable(lineItems, maxProductNameLength: 160, includeCommercialFields: true, includeTechnicalFields: true));
-        // Puntajes already reads JSON or Markdown. Keep the exact upgrade
-        // snapshot here; notifications continue using their human-readable tables.
-        if (hasUpgrades && description.Length > ProvisioningLongDescriptionMaxLength)
-            throw new InvalidOperationException("El detalle de los upgrades supera el tamaño permitido. Divide el escenario antes de enviarlo.");
-        return TruncateTextForDescription(description, ProvisioningLongDescriptionMaxLength);
+            SerializeDetailedProvisioningLines(lineItems));
+        // Puntajes consumes this immutable numeric snapshot, never the formatted
+        // notification table. Truncating it would silently discard sale details.
+        if (description.Length > ProvisioningLongDescriptionMaxLength)
+            throw new InvalidOperationException("El detalle del negocio supera el tamaño permitido. Divide el escenario antes de enviarlo.");
+        return description;
     }
 
     private static string BuildLimitedProvisioningDescription(
@@ -2558,7 +2556,7 @@ public sealed class CalculatorController : Controller
         Round2(value).ToString("#,0.##", ColombianCulture);
 
     private static string FormatMoneyForNotification(decimal value) =>
-        "$" + Math.Round(value, 0, MidpointRounding.AwayFromZero).ToString("N0", ColombianCulture);
+        "$" + Math.Round(value, 4, MidpointRounding.AwayFromZero).ToString("#,0.00##", ColombianCulture);
 
     private static string FormatPercentForNotification(decimal value) =>
         Round2(value).ToString("#,0.##", ColombianCulture) + "%";
@@ -2877,8 +2875,7 @@ public sealed class CalculatorController : Controller
     private static decimal Round2(decimal v) =>
         Math.Round(v, 2, MidpointRounding.AwayFromZero);
 
-    // Keep the flow's integer JSON contract without limiting monetary amounts
-    // (including COP commissions) to Int32.MaxValue.
+    // Counts remain integers without an artificial Int32 limit.
     private static long RoundWholeNumber(decimal value) =>
         (long)Math.Round(value, 0, MidpointRounding.AwayFromZero);
 

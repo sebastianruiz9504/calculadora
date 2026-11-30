@@ -10,13 +10,13 @@ namespace CotizadorInterno.Web.Tests;
 public sealed class CalculatorProvisioningPayloadTests
 {
     [Theory]
-    [InlineData("2147483648.49", 2147483648L)]
-    [InlineData("3500000000.50", 3500000001L)]
-    [InlineData("100000000000", 100000000000L)]
-    [InlineData("-2147483648.50", -2147483649L)]
-    [InlineData("123.49", 123L)]
-    [InlineData("123.50", 124L)]
-    public void FlowPayloadPreservesLargeAmountsAsJsonIntegers(string amountText, long expected)
+    [InlineData("2147483648.49")]
+    [InlineData("3500000000.50")]
+    [InlineData("100000000000")]
+    [InlineData("-2147483648.50")]
+    [InlineData("123.49")]
+    [InlineData("123.50")]
+    public void FlowPayloadPreservesLargeAmountsAndDecimals(string amountText)
     {
         var amount = decimal.Parse(amountText, CultureInfo.InvariantCulture);
         var request = new ProvisioningRequestInput
@@ -52,10 +52,10 @@ public sealed class CalculatorProvisioningPayloadTests
         using var json = JsonDocument.Parse(JsonSerializer.Serialize(payload));
         var result = json.RootElement.GetProperty("resultado");
         foreach (var field in new[] { "puntaje", "comision", "ventaMensualTotal", "ventaTotal", "ventaTotalAnual" })
-            Assert.Equal(expected, result.GetProperty(field).GetInt64());
+            Assert.Equal(amount, result.GetProperty(field).GetDecimal());
         var line = json.RootElement.GetProperty("lineItems")[0];
         foreach (var field in new[] { "number", "costoUnd", "ventaUnd", "suggestedRetailPrice", "ventaMensual", "ventaTotal" })
-            Assert.Equal(expected, line.GetProperty(field).GetInt64());
+            Assert.Equal(amount, line.GetProperty(field).GetDecimal());
         Assert.Equal(1, line.GetProperty("cantidad").GetInt32());
         Assert.Equal(0.04m, line.GetProperty("acelerador").GetDecimal());
     }

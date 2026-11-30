@@ -2119,7 +2119,7 @@ public sealed partial class DataverseService
     private static ScoreVerificationLineInput NormalizeVerificationLine(ScoreVerificationLineInput line, int index)
     {
         UpgradePricing.Validate(line.ProductId, line.ProductName, line.CostUnit, line.Upgrade);
-        var costUnit = line.Upgrade is null ? RoundCurrency(Math.Max(line.CostUnit, 0m)) : line.CostUnit;
+        var costUnit = Math.Max(line.CostUnit, 0m);
         var marginPercent = RoundCurrency(line.MarginPercent);
         var productName = string.IsNullOrWhiteSpace(line.ProductName) ? $"Producto {index}" : line.ProductName.Trim();
         var contractMonths = NormalizeContractMonths(line.ContractMonths, productName);
@@ -4062,7 +4062,7 @@ public sealed partial class DataverseService
     private static ScoreProductLineDto ToScoreProductLine(RawScoreProductLine rawLine, int index)
     {
         var quantity = Math.Max(rawLine.Quantity, 0);
-        var costUnit = rawLine.Upgrade is null ? RoundCurrency(rawLine.CostUnit ?? 0m) : rawLine.CostUnit ?? 0m;
+        var costUnit = rawLine.CostUnit ?? 0m;
         var marginPercent = RoundCurrency(rawLine.MarginPercent ?? 0m);
         var contractMonths = rawLine.ContractMonths.HasValue && rawLine.ContractMonths.Value > 0 ? rawLine.ContractMonths.Value : 12;
         var unitMonthlyValueRaw = rawLine.SaleUnit
@@ -4310,7 +4310,7 @@ public sealed partial class DataverseService
 
     private static ScoreVerificationLineInput NormalizeVerificationLineStatic(ScoreVerificationLineInput line, int index)
     {
-        var costUnit = line.Upgrade is null ? RoundCurrency(Math.Max(line.CostUnit, 0m)) : line.CostUnit;
+        var costUnit = Math.Max(line.CostUnit, 0m);
         var marginPercent = RoundCurrency(line.MarginPercent);
         var productName = string.IsNullOrWhiteSpace(line.ProductName) ? $"Producto {index}" : line.ProductName.Trim();
         var contractMonths = NormalizeContractMonths(line.ContractMonths, productName);

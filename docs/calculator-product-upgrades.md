@@ -19,7 +19,7 @@ costo y precio sugerido originales. Hardware conserva su flujo habitual.
 
 ## Persistencia y compatibilidad
 
-No se necesitan columnas, tablas ni migraciones nuevas. En los registros de tipo
+El upgrade no necesita columnas ni tablas nuevas. En los registros de tipo
 línea de `cr07a_negocioscomerciales`, `cr07a_linesjson` conserva el objeto opcional
 `{ "Upgrade": { ... } }` junto a los campos económicos ya existentes. Se lee y se
 escribe dentro de las operaciones actuales. Los registros sin upgrade mantienen
@@ -27,10 +27,38 @@ sus hashes y su comportamiento anterior. Cambiar la licencia base invalida los
 resultados y exportaciones guardados mediante el hash económico.
 
 El snapshot acompaña la duplicación, el guardado, la propuesta, Excel y la
-solicitud de aprovisionamiento. La descripción completa de solicitudes que
-contienen upgrades utiliza el formato JSON que Puntajes ya admite; las
-notificaciones mantienen tablas legibles. Los campos enteros del contrato de
-Power Automate permanecen compatibles y `lineItemsJson` conserva los decimales.
+solicitud de aprovisionamiento. La descripción completa de todas las solicitudes
+utiliza el formato JSON que Puntajes ya admite; las notificaciones mantienen
+tablas legibles con decimales. Power Automate acepta números decimales para
+importes, margen, puntos y factor de prorrateo. Solo cantidades y duración
+mantienen el contrato entero.
+
+El flujo **Aprovisionamientos** guarda `DetallePuntajes`, compuesto por la
+cabecera exacta, `lineItemsJson` y el identificador del negocio. La tabla del
+resumen para aprobación no es una fuente de datos para Puntajes. El cambio
+versionado se prepara y publica con `scripts/Update-ProvisioningScoreContract.ps1`,
+con respaldo y comparación del estado vigente antes de actualizar. No cambia
+las conexiones, destinatarios ni aprobaciones existentes y no añade consultas.
+
+El campo existente `cr07a_contractrecord1.cr07a_score` debe tener precisión 2
+para conservar los centésimos calculados. La configuración anterior, precisión 1,
+redondeaba de nuevo al guardar en Dataverse aunque el JSON fuera exacto.
+`scripts/Ensure-ScorePrecision.py` verifica la solución existente, respalda la
+definición, actualiza únicamente esa precisión y publica la tabla. La definición
+leída del entorno queda versionada en `docs/dataverse/score-precision.json`;
+`score-precision.export.xml` es el fragmento de la columna extraído de la
+exportación generada por Dataverse y desempaquetada con PAC (evidencia, no un
+paquete de importación independiente).
+
+`scripts/Repair-ScoreSubmissionSnapshot.py` restaura únicamente el negocio
+pendiente autorizado a partir de su solicitud original, con control de versión
+`If-Match` y lectura posterior. No cambia su estado de verificación. Si una
+reparación anterior sufrió el redondeo de la columna, `--complete-score-only`
+permite completar solo el puntaje después de corregir la precisión, siempre que
+el resto del registro coincida exactamente con el respaldo y la solicitud.
+
+Las ejecuciones que ya esperaban aprobación conservan su definición anterior;
+publicar el flujo corrige los nuevos envíos, sin reenviar ni aprobar solicitudes.
 
 Para no perder líneas ni metadatos, los snapshots de Puntajes con upgrades que
 superan 4.000 caracteres se conservan íntegros como gzip/base64 dentro del mismo

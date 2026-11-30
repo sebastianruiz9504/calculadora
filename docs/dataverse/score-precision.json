@@ -1,0 +1,126 @@
+{
+  "@odata.context": "https://orgc79ca19c.crm2.dynamics.com/api/data/v9.2/$metadata#EntityDefinitions('cr07a_contractrecord1')/Attributes/Microsoft.Dynamics.CRM.DecimalAttributeMetadata/$entity",
+  "MetadataId": "176037e9-a311-47b4-a992-b9554e43be63",
+  "HasChanged": null,
+  "AttributeOf": null,
+  "AttributeType": "Decimal",
+  "ColumnNumber": 43,
+  "DeprecatedVersion": null,
+  "IntroducedVersion": "1.0",
+  "EntityLogicalName": "cr07a_contractrecord1",
+  "IsCustomAttribute": true,
+  "IsPrimaryId": false,
+  "IsValidODataAttribute": true,
+  "IsPrimaryName": false,
+  "IsValidForCreate": true,
+  "IsValidForRead": true,
+  "IsValidForUpdate": true,
+  "CanBeSecuredForRead": true,
+  "CanBeSecuredForCreate": true,
+  "CanBeSecuredForUpdate": true,
+  "IsSecured": false,
+  "IsRetrievable": false,
+  "IsFilterable": false,
+  "IsSearchable": false,
+  "IsManaged": false,
+  "LinkedAttributeId": null,
+  "LogicalName": "cr07a_score",
+  "IsValidForForm": true,
+  "IsRequiredForForm": false,
+  "IsValidForGrid": true,
+  "SchemaName": "cr07a_score",
+  "ExternalName": null,
+  "IsLogical": false,
+  "IsDataSourceSecret": false,
+  "InheritsFrom": null,
+  "CreatedOn": "2025-10-03T15:19:42Z",
+  "ModifiedOn": "2026-11-30T20:49:26Z",
+  "SourceType": 0,
+  "AutoNumberFormat": null,
+  "MaxValue": 1000000000,
+  "MinValue": -1000000000,
+  "Precision": 2,
+  "ImeMode": "Auto",
+  "FormulaDefinition": "",
+  "SourceTypeMask": 0,
+  "AttributeTypeName": {
+    "Value": "DecimalType"
+  },
+  "Description": {
+    "LocalizedLabels": [
+      {
+        "Label": "Score related to the contract",
+        "LanguageCode": 3082,
+        "IsManaged": false,
+        "MetadataId": "7eb752fa-3af2-46e5-9909-df84793f66cd",
+        "HasChanged": null
+      }
+    ],
+    "UserLocalizedLabel": {
+      "Label": "Score related to the contract",
+      "LanguageCode": 3082,
+      "IsManaged": false,
+      "MetadataId": "7eb752fa-3af2-46e5-9909-df84793f66cd",
+      "HasChanged": null
+    }
+  },
+  "DisplayName": {
+    "LocalizedLabels": [
+      {
+        "Label": "PUNTAJE",
+        "LanguageCode": 3082,
+        "IsManaged": false,
+        "MetadataId": "9db41396-5568-4f44-916f-c3c757d85830",
+        "HasChanged": null
+      }
+    ],
+    "UserLocalizedLabel": {
+      "Label": "PUNTAJE",
+      "LanguageCode": 3082,
+      "IsManaged": false,
+      "MetadataId": "9db41396-5568-4f44-916f-c3c757d85830",
+      "HasChanged": null
+    }
+  },
+  "IsAuditEnabled": {
+    "Value": true,
+    "CanBeChanged": true,
+    "ManagedPropertyLogicalName": "canmodifyauditsettings"
+  },
+  "IsGlobalFilterEnabled": {
+    "Value": false,
+    "CanBeChanged": true,
+    "ManagedPropertyLogicalName": "canmodifyglobalfiltersettings"
+  },
+  "IsSortableEnabled": {
+    "Value": false,
+    "CanBeChanged": true,
+    "ManagedPropertyLogicalName": "canmodifyissortablesettings"
+  },
+  "IsCustomizable": {
+    "Value": true,
+    "CanBeChanged": true,
+    "ManagedPropertyLogicalName": "iscustomizable"
+  },
+  "IsRenameable": {
+    "Value": true,
+    "CanBeChanged": true,
+    "ManagedPropertyLogicalName": "isrenameable"
+  },
+  "IsValidForAdvancedFind": {
+    "Value": false,
+    "CanBeChanged": true,
+    "ManagedPropertyLogicalName": "canmodifysearchsettings"
+  },
+  "RequiredLevel": {
+    "Value": "None",
+    "CanBeChanged": true,
+    "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+  },
+  "CanModifyAdditionalSettings": {
+    "Value": true,
+    "CanBeChanged": true,
+    "ManagedPropertyLogicalName": "canmodifyadditionalsettings"
+  },
+  "Settings": []
+}
