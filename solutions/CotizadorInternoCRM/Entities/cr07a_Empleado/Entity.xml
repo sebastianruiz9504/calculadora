@@ -241,6 +241,11 @@
                   <label description="CRM Administrador" languagecode="3082" />
                 </labels>
               </option>
+              <option value="645250028" IsHidden="0">
+                <labels>
+                  <label description="Distribucion de gastos" languagecode="3082" />
+                </labels>
+              </option>
             </options>
           </optionset>
           <displaynames>

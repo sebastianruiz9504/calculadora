@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{bc513391-237e-4b81-8023-1a3d69ac1954}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="cr07a_descripcion" select="1" icon="1" preview="1">
+        <row name="result" id="cr07a_gastodelaempresaid">
+          <cell name="cr07a_nombreemisor" width="130" />
+          <cell name="cr07a_nombrereceptor" width="140" />
+          <cell name="cr07a_prefijo" width="100" />
+          <cell name="cr07a_folio" width="100" />
+          <cell name="cr07a_fechaemision" width="124" />
+          <cell name="cr07a_total" width="100" />
+          <cell name="cr07a_cloud" width="100" />
+          <cell name="cr07a_copiers" width="100" />
+          <cell name="cr07a_categoria" width="100" />
+          <cell name="cr07a_retefuente" width="108" />
+          <cell name="cr07a_reteica" width="100" />
+          <cell name="cr07a_ica" width="100" />
+          <cell name="cr07a_valorpago" width="102" />
+          <cell name="cr07a_fechadepago" width="122" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="cr07a_gastodelaempresa">
+          <attribute name="cr07a_gastodelaempresaid" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="cr07a_nombreemisor" />
+          <attribute name="cr07a_nombrereceptor" />
+          <attribute name="cr07a_prefijo" />
+          <attribute name="cr07a_folio" />
+          <attribute name="cr07a_fechaemision" />
+          <attribute name="cr07a_total" />
+          <order attribute="cr07a_fechaemision" descending="true" />
+          <attribute name="cr07a_cloud" />
+          <attribute name="cr07a_copiers" />
+          <attribute name="cr07a_categoria" />
+          <attribute name="cr07a_retefuente" />
+          <attribute name="cr07a_reteica" />
+          <attribute name="cr07a_ica" />
+          <attribute name="cr07a_valorpago" />
+          <attribute name="cr07a_fechadepago" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Gastos de la Empresa activo" languagecode="3082" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{ddf362e9-626d-f011-b4cc-000d3ac071b1}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{af4d7fe3-b461-4f9b-8ea0-6a3379ba93b5}" IsUserDefined="1" labelid="{18350439-e18b-4115-82c1-4bce30c81ff1}">
+          <labels>
+            <label description="General" languagecode="3082" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{3895fe62-21c9-4d3e-ad6d-973640d189a0}" labelid="{860155e3-c44f-4d33-9219-2448e65a709d}">
+                  <labels>
+                    <label description="General" languagecode="3082" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{f99f9a7d-b6cb-432e-b574-b2696c0a1438}" visible="false" labelid="{3f824dc5-6915-4ae5-9ff7-4023ece84e04}">
+                        <labels>
+                          <label description="Descripción" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_descripcion" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="cr07a_descripcion" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{08c067f5-ac9a-40d4-b988-6495ea990b8c}" visible="false" labelid="{c4cef201-62b9-4ca7-9fa1-08696aa9acbb}">
+                        <labels>
+                          <label description="Propietario" languagecode="3082" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fa732efa-5501-499e-aea2-dbf06e0eb674}" locklevel="0" colspan="1" rowspan="1" labelid="{3fbb8743-4cc4-470d-b67b-38e5df0b390f}">
+                        <labels>
+                          <label description="Fecha Emision" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_fechaemision" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="cr07a_fechaemision" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ce00d3db-47c1-40d6-a3c3-7d9f4fe60baa}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="NIT EMISOR" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_nitemisor" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cr07a_nitemisor" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a6e4e16c-b130-4685-a908-54a4e86209fe}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Nombre Receptor" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_nombrereceptor" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cr07a_nombrereceptor" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9ea566f0-c9f9-4a88-b7ef-1861ba695d2d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Nombre Emisor" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_nombreemisor" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cr07a_nombreemisor" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b6260d01-1350-4d75-b512-2ce87b29ca18}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Prefijo" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_prefijo" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cr07a_prefijo" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{87ebd013-6aaa-40a2-9cd8-640b150bba3a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Folio" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_folio" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cr07a_folio" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{052c460d-b3d9-4868-b45c-bafaadb3503e}" locklevel="0" colspan="1" rowspan="1" labelid="{874ef558-a72a-4976-81b2-40257fa1d89e}">
+                        <labels>
+                          <label description="Tipo Documento" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_tipodocumento" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cr07a_tipodocumento" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e68e8616-3a3a-4459-b412-426b9533709e}" locklevel="0" colspan="1" rowspan="1" labelid="{5a9ff199-ec2c-444f-ab7f-ae2391b27984}">
+                        <labels>
+                          <label description="TOTAL" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_total" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_total" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{6c5bc231-e43c-4555-96ff-e80ba807139a}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{e4216069-df07-4a1e-a168-01191ba2f4d9}" showlabel="false" labelid="{8d202a0b-1ee8-4fe1-b7b8-80fb5b151cd6}">
+              <labels>
+                <label description="" languagecode="3082" />
+              </labels>
+            </cell>
+            <cell id="{53f3e2d3-1385-4829-8486-99153534acf5}" showlabel="false" labelid="{d7422360-e10a-41d9-92a3-b02f8c100de5}">
+              <labels>
+                <label description="" languagecode="3082" />
+              </labels>
+            </cell>
+            <cell id="{4abe012a-d25e-4d1c-b65c-80a09dfa0a9d}" showlabel="false" labelid="{63cc305f-708e-4d10-9e0a-37bbd097650c}">
+              <labels>
+                <label description="" languagecode="3082" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{94de2406-b721-4544-b8c6-7c174084e253}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{5897405a-f2f6-4fb5-8c98-0f1d716165f9}" showlabel="false" labelid="{868876ab-d18b-42ab-8abd-b2b982b30881}">
+              <labels>
+                <label description="" languagecode="3082" />
+              </labels>
+            </cell>
+            <cell id="{70537a17-ebe1-49ef-908a-d6f9388b1ea8}" showlabel="false" labelid="{eeb8a4e3-ca8b-42f5-8989-8a704dad26f8}">
+              <labels>
+                <label description="" languagecode="3082" />
+              </labels>
+            </cell>
+            <cell id="{12147dbf-4b96-4610-842d-84f708b69912}" showlabel="false" labelid="{9a8308cc-4ddf-48c5-9f16-55e0e5c6df2e}">
+              <labels>
+                <label description="" languagecode="3082" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="1" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Formulario mafe" languagecode="3082" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Formulario para esta entidad." languagecode="3082" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,228 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{4228f0fc-fef1-4df9-98c0-f595def58d26}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{5250e6ec-e10c-4fb2-9783-634e3b374ead}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="3082" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{3c1aab84-f671-4f3e-8ea1-b994a2fd0c3a}" locklevel="1">
+                  <labels>
+                    <label description="General" languagecode="3082" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{92428759-1746-469e-b3de-70c78732921d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Cliente" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_clientenit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cr07a_clientenit" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{be9bfa5f-debf-4a70-9fed-5bde0338e21b}" locklevel="1" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Total Factura" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_totalfactura" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_totalfactura" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{70725a8c-979b-42dd-b830-10d2248076ab}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="IVA VALOR" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_ivavalor" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_ivavalor" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{11f0b3ef-d8c9-4084-8d22-98a1e8d7d54a}">
+                        <labels>
+                          <label description="Numero Factura" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="cr07a_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{75dd30b7-e111-4c56-b706-0074e04c2fc9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ReteIVA %" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_reteivavalor" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_reteivavalor" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0aff9765-3433-405f-b6c5-3a2814b87665}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="RTE FTE %" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_retefuentevalor" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_retefuentevalor" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b51d839d-2a91-43f1-b58c-3c6c3a6e2a45}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ReteICA" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_reteica" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_reteica" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{53283158-4df9-44a5-b8f2-02184c02e7d8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Valor Pago" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_valorpago" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_valorpago" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{da68ca8f-899f-4f4c-81ff-1eaf0fd2a626}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Fecha de Pago" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_fechadepago" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="cr07a_fechadepago" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{433f838a-4908-4542-9644-11e24d16cddb}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Diferencia" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_diferencia" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_diferencia" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cc3b7537-138c-4d7e-92d5-436efba9863f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Estado De Cruce de Pago" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_estadodecrucedepago" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cr07a_estadodecrucedepago" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2355276b-f6b4-40cd-9a5b-e894b72a0b73}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Propietario" languagecode="3082" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{950dafec-e23a-458f-8851-879e56833595}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Observaciones" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_observaciones" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="cr07a_observaciones" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{10393aa8-b024-4ad3-8529-af930a3cdf7b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Vertical" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_vertical" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cr07a_vertical" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3aa4f471-2b01-40da-90fe-451e7c99c076}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Tipo Contrato" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_tipocontrato" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cr07a_tipocontrato" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f2196935-c9b1-44d5-9420-4587292ff292}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Centro de costo" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_centrocostoref" datafieldname="cr07a_centrocostoref" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bfff071f-9030-4e61-9586-4e96da50aad7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="IVA%" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_iva" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="cr07a_iva" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{85df77f1-a9de-49e8-8efd-444ef231ee02}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Fecha de Emisión" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_fechadeemision" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="cr07a_fechadeemision" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{51173e28-6c84-4e7a-9ef9-0ce2088dfaf8}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{a9d0092a-219e-4e26-808e-4caa17dc30ea}" showlabel="false">
+              <labels>
+                <label description="" languagecode="3082" />
+              </labels>
+            </cell>
+            <cell id="{6d726a61-7778-45a8-a24d-c9adcb5b4f16}" showlabel="false">
+              <labels>
+                <label description="" languagecode="3082" />
+              </labels>
+            </cell>
+            <cell id="{c9d8be7c-d4a5-46c5-abc7-c2949c627ecd}" showlabel="false">
+              <labels>
+                <label description="" languagecode="3082" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{f789113c-494f-45e6-a948-ef8fe309c51c}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{9b531d9d-99dc-4dea-a519-87a6ea0d262e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="3082" />
+              </labels>
+            </cell>
+            <cell id="{ebdf5fd3-a663-4b93-bf9e-717edf845f88}" showlabel="false">
+              <labels>
+                <label description="" languagecode="3082" />
+              </labels>
+            </cell>
+            <cell id="{54d8adf5-004b-469b-a80e-afd15a3f56a1}" showlabel="false">
+              <labels>
+                <label description="" languagecode="3082" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="1" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Información" languagecode="3082" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Formulario para esta entidad." languagecode="3082" />
+    </Descriptions>
+  </systemform>
+</forms>

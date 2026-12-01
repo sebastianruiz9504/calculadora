@@ -34,7 +34,8 @@ public enum AppModule
     Contracts = 26,
     Crm = 27,
     MesaAyuda = 28,
-    CrmAdministrator = 29
+    CrmAdministrator = 29,
+    ExpenseAllocation = 30
 }
 
 public sealed class AppModuleDefinition
@@ -349,6 +350,16 @@ public static class AppModuleCatalog
         IsNavigable = false
     };
 
+    public static readonly AppModuleDefinition ExpenseAllocation = new()
+    {
+        Key = AppModule.ExpenseAllocation,
+        Label = "Distribución de gastos",
+        Category = "Gerencia",
+        Description = "Revisa gastos semanales, distribuye porcentajes por centro y ajusta períodos históricos.",
+        OptionValue = 645250028,
+        Controller = "ExpenseAllocation"
+    };
+
     public static IReadOnlyList<AppModuleDefinition> AllModules { get; } = new[]
     {
         Calculator,
@@ -380,6 +391,7 @@ public static class AppModuleCatalog
         Crm,
         CrmAdministrator,
         ProposalChat,
+        ExpenseAllocation,
     };
 
     public static IReadOnlyList<AppModuleDefinition> PermissionModules { get; } = AllModules
@@ -402,7 +414,7 @@ public static class AppModuleCatalog
         new AppModuleNavigationGroup
         {
             Label = "Gerencia",
-            Modules = new[] { Renovaciones, Puntajes, Nomina, Metricas, Licenciamiento, CruceLicenciamiento, Contracts },
+            Modules = new[] { Renovaciones, Puntajes, Nomina, Metricas, Licenciamiento, CruceLicenciamiento, Contracts, ExpenseAllocation },
             IsDropdown = true
         },
         new AppModuleNavigationGroup

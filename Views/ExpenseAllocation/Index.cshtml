@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "Distribución de gastos";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/expense-allocation.css" asp-append-version="true" />
+}
+<div id="expenseApp" class="ea-app">
+    @Html.AntiForgeryToken()
+    <header class="ea-heading">
+        <div><span class="ea-eyebrow">CONTROL DE GASTOS</span><h1>Distribución por centro de costo</h1><p>Revisa los repartos propuestos, completa los pendientes y confirma cada gasto.</p></div>
+        <div class="ea-heading-actions"><span class="ea-schedule"><i class="bi bi-calendar-check" aria-hidden="true"></i> Lunes · 2:00 p. m. · Bogotá</span><button type="button" id="eaRules" class="ea-btn"><i class="bi bi-sliders" aria-hidden="true"></i> Reglas</button></div>
+    </header>
+    <section class="ea-workspace" aria-label="Consulta de gastos">
+        <div class="ea-toolbar">
+            <div class="ea-tabs" role="group" aria-label="Vista de gastos"><button type="button" data-mode="week" aria-pressed="true">Semanal</button><button type="button" data-mode="history" aria-pressed="false">Histórico</button><button type="button" data-mode="period" aria-pressed="false">Período específico</button></div>
+            <button type="button" class="ea-btn ea-quiet" id="eaRefresh"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Actualizar</button>
+        </div>
+        <div class="ea-period" id="eaWeekFields"><label>Semana del<input id="eaWeek" type="date" /></label><p>Incluye todos los gastos ingresados esa semana y los pendientes desde la activación del módulo.</p></div>
+        <div class="ea-period" id="eaPeriodFields" hidden><label>Elegir mes<input id="eaMonth" type="month" /></label><span class="ea-or">o personaliza</span><label>Desde<input id="eaFrom" type="date" /></label><label>Hasta<input id="eaUntil" type="date" /></label><button class="ea-btn ea-primary" id="eaApplyPeriod" type="button">Ver período</button><small>Según la fecha de emisión del gasto.</small></div>
+        <div id="eaHistoryHint" class="ea-period" hidden><p>Todos los gastos registrados. Usa la búsqueda y los filtros para encontrar los que quieres revisar.</p></div>
+        <div class="ea-filters"><label class="ea-search">Buscar<input id="eaSearch" type="search" placeholder="Proveedor, NIT, número o concepto…" maxlength="150" autocomplete="off" /></label><label>Categoría<select id="eaCategory"><option value="">Todas las categorías</option></select></label><label>Revisión<select id="eaStatus"><option value="">Todos los estados</option><option value="pending">Por revisar</option><option value="confirmed">Confirmados</option></select></label></div>
+    </section>
+    <div id="eaMessage" class="ea-message" role="status" hidden></div>
+    <section class="ea-summary" aria-label="Resumen de la consulta"><div><span>Gastos encontrados</span><strong id="eaTotal">—</strong></div><div><span><i class="ea-dot pending"></i> Pendientes · esta página</span><strong id="eaPending">—</strong></div><div><span><i class="ea-dot automatic"></i> Automáticos · esta página</span><strong id="eaAutomatic">—</strong></div><div><span><i class="ea-dot confirmed"></i> Confirmados · esta página</span><strong id="eaConfirmed">—</strong></div></section>
+    <section class="ea-list" aria-label="Lista de gastos" aria-busy="true" id="eaList">
+        <div class="ea-list-heading"><div><h2 id="eaListTitle">Revisión semanal</h2><small id="eaListHint">Cargando gastos…</small></div><button id="eaBulk" class="ea-btn ea-primary" type="button" disabled>Confirmar seleccionados <span id="eaSelectedCount">0</span></button></div>
+        <div class="ea-table-wrap"><table class="ea-table"><thead><tr><th class="ea-check"><input id="eaSelectAll" type="checkbox" aria-label="Seleccionar repartos completos de esta página" /></th><th>Gasto / proveedor</th><th>Categoría</th><th class="ea-money">Base antes de IVA</th><th>Distribución</th><th>Estado</th><th><span class="ea-sr">Acciones</span></th></tr></thead><tbody id="eaRows"><tr><td colspan="7" class="ea-empty">Cargando…</td></tr></tbody></table></div>
+        <footer class="ea-pagination"><span id="eaPageLabel">25 gastos por página</span><div><button id="eaPrev" class="ea-btn" type="button" disabled>Anterior</button><button id="eaNext" class="ea-btn" type="button" disabled>Siguiente</button></div></footer>
+    </section>
+    <footer class="ea-legend" aria-label="Centros de costo"><span class="unit-101"><i></i>Cloud</span><span class="unit-102"><i></i>Copiers</span><span class="unit-103"><i></i>Boris</span><span class="unit-104"><i></i>Servicios Profesionales</span><span class="unit-105"><i></i>Hardware</span><small>Los valores se calculan sobre la base antes de IVA.</small></footer>
+
+    <dialog id="eaEditor" class="ea-dialog" aria-labelledby="eaEditorTitle">
+        <form id="eaEditorForm">
+            <header class="ea-dialog-heading"><div><span class="ea-eyebrow" id="eaEditorEyebrow">DISTRIBUIR GASTO</span><h2 id="eaEditorTitle">Distribución</h2></div><button class="ea-close" type="button" data-close="eaEditor" aria-label="Cerrar">×</button></header>
+            <div class="ea-dialog-body">
+                <div id="eaExpenseDetails"></div>
+                <div class="ea-rule-fields" id="eaRuleFields" hidden>
+                    <p class="ea-muted">Se aplican todas las condiciones que completes. Las reglas más específicas tienen preferencia. Los gastos confirmados conservan su revisión.</p>
+                    <div class="ea-form-grid"><label class="ea-wide">Nombre de la regla<input id="eaRuleName" maxlength="180" placeholder="Ej. Licencias de Microsoft para Cloud" /></label><label>Categoría<select id="eaRuleCategory"></select></label><label>NIT del proveedor<input id="eaRuleNit" maxlength="40" placeholder="Vacío = cualquier proveedor" /></label><label class="ea-wide">El concepto contiene<input id="eaRuleText" maxlength="300" placeholder="Opcional. Separa alternativas con |" /></label><label>Vigente desde<input id="eaRuleFrom" type="date" /></label><label>Vigente hasta<input id="eaRuleUntil" type="date" /></label><label>Prioridad<input id="eaRulePriority" type="number" min="0" max="10000" value="100" /><small>Menor número, mayor prioridad entre reglas igual de específicas.</small></label><label>Estado<select id="eaRuleActive"><option value="true">Activa</option><option value="false">Inactiva</option></select></label></div>
+                </div>
+                <div class="ea-allocation-heading"><h3>Centros y subdivisiones</h3><button class="ea-btn ea-quiet" type="button" id="eaAddShare">+ Agregar destino</button></div>
+                <p class="ea-muted">Puedes repartir entre los cinco centros y sus subdivisiones.</p>
+                <div id="eaShares" class="ea-shares"></div>
+                <div class="ea-balance"><div><span>Distribuido</span><strong id="eaPercent">0 %</strong></div><div class="ea-progress" id="eaProgress" role="progressbar" aria-label="Porcentaje distribuido" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><small id="eaRemaining">Falta distribuir 100 %</small></div>
+                <div id="eaExpenseNotes"><label>Comentario <span id="eaNoteRequirement" class="ea-muted">opcional</span><textarea id="eaNote" maxlength="1500" rows="2" placeholder="Contexto de la distribución o motivo del ajuste"></textarea></label><label class="ea-inline-check"><input id="eaSaveRule" type="checkbox" /> Usar este reparto como regla para otros gastos</label><button class="ea-btn ea-quiet" type="button" id="eaHistory">Ver revisiones anteriores</button><div id="eaHistoryContent" hidden></div></div>
+                <div class="ea-message error" id="eaEditorError" role="alert" hidden></div>
+            </div>
+            <footer class="ea-dialog-footer"><span id="eaSaveHelp">Enviar confirma la distribución y guarda la revisión.</span><div><button type="button" class="ea-btn" id="eaDraft">Guardar borrador</button><button type="submit" class="ea-btn ea-primary" id="eaConfirm">Enviar revisión</button></div></footer>
+        </form>
+    </dialog>
+    <dialog id="eaRuleList" class="ea-dialog ea-rule-list" aria-labelledby="eaRuleListTitle"><header class="ea-dialog-heading"><div><span class="ea-eyebrow">AUTOMATIZACIÓN</span><h2 id="eaRuleListTitle">Reglas de distribución</h2></div><button class="ea-close" type="button" data-close="eaRuleList" aria-label="Cerrar">×</button></header><div class="ea-dialog-body"><p class="ea-muted">Los repartos automáticos también aparecen en la revisión semanal. Crear o modificar una regla no cambia las distribuciones ya guardadas.</p><button type="button" class="ea-btn ea-primary" id="eaNewRule">+ Crear regla</button><div id="eaRulesContent"></div></div></dialog>
+    <dialog id="eaBulkDialog" class="ea-dialog ea-small-dialog" aria-labelledby="eaBulkTitle"><header class="ea-dialog-heading"><h2 id="eaBulkTitle">Confirmar revisión</h2><button class="ea-close" type="button" data-close="eaBulkDialog" aria-label="Cerrar">×</button></header><div class="ea-dialog-body"><p id="eaBulkDescription"></p><p class="ea-muted">Se guardará tu nombre y el reparto de cada gasto. Puedes ajustar una distribución más adelante dejando un motivo.</p><div class="ea-message error" id="eaBulkError" role="alert" hidden></div></div><footer class="ea-dialog-footer"><button class="ea-btn" type="button" data-close="eaBulkDialog">Volver</button><button class="ea-btn ea-primary" type="button" id="eaBulkConfirm">Confirmar gastos</button></footer></dialog>
+</div>
+@section Scripts {
+    <script src="~/js/expense-allocation.js" asp-append-version="true" defer></script>
+}

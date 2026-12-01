@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="cr07a_name" select="1" icon="1" preview="1">
+        <row name="result" id="cr07a_facturacionid">
+          <cell name="cr07a_name" width="108" />
+          <cell name="cr07a_nitempresa" width="124" />
+          <cell name="cr07a_clientenit" width="300" />
+          <cell name="cr07a_fechadeemision" width="160" />
+          <cell name="cr07a_tipocontrato" width="119" />
+          <cell name="cr07a_centrocostoref" width="160" />
+          <cell name="cr07a_vertical" width="100" />
+          <cell name="cr07a_publicurl" width="108" />
+          <cell name="cr07a_totalfactura" width="115" />
+          <cell name="cr07a_fechavencimiento" width="148" />
+          <cell name="cr07a_valorpago" width="102" />
+          <cell name="cr07a_fechadepago" width="122" />
+          <cell name="cr07a_ivavalor" width="113" />
+          <cell name="cr07a_retefuentevalor" width="151" />
+          <cell name="cr07a_reteivavalor" width="139" />
+          <cell name="cr07a_reteica" width="100" />
+          <cell name="cr07a_rteftevalor" width="128" />
+          <cell name="cr07a_rteivavalor" width="127" />
+          <cell name="cr07a_reteicavalor" width="132" />
+          <cell name="cr07a_diferencia" width="100" />
+          <cell name="cr07a_observaciones" width="123" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="cr07a_facturacion">
+          <attribute name="cr07a_facturacionid" />
+          <attribute name="cr07a_name" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="cr07a_publicurl" />
+          <attribute name="cr07a_tipocontrato" />
+          <attribute name="cr07a_vertical" />
+          <attribute name="cr07a_fechadeemision" />
+          <attribute name="cr07a_fechadepago" />
+          <attribute name="cr07a_fechavencimiento" />
+          <attribute name="cr07a_reteica" />
+          <attribute name="cr07a_reteicavalor" />
+          <attribute name="cr07a_totalfactura" />
+          <attribute name="cr07a_valorpago" />
+          <attribute name="cr07a_nitempresa" />
+          <attribute name="cr07a_retefuentevalor" />
+          <attribute name="cr07a_reteivavalor" />
+          <attribute name="cr07a_rteftevalor" />
+          <attribute name="cr07a_rteivavalor" />
+          <attribute name="cr07a_clientenit" />
+          <order attribute="cr07a_fechadeemision" descending="true" />
+          <attribute name="cr07a_ivavalor" />
+          <attribute name="cr07a_diferencia" />
+          <attribute name="cr07a_observaciones" />
+          <attribute name="cr07a_centrocostoref" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Facturacion activo" languagecode="3082" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

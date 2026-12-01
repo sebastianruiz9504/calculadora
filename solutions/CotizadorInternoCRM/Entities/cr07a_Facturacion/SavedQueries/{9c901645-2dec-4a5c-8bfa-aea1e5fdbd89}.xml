@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{9c901645-2dec-4a5c-8bfa-aea1e5fdbd89}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="cr07a_name" select="1" icon="1" preview="1">
+        <row name="result" id="cr07a_facturacionid">
+          <cell name="cr07a_name" width="300" />
+          <cell name="createdon" width="125" />
+          <cell name="cr07a_centrocostoref" width="160" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>1</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="cr07a_facturacion">
+          <attribute name="cr07a_facturacionid" />
+          <attribute name="cr07a_name" />
+          <attribute name="createdon" />
+          <attribute name="cr07a_centrocostoref" />
+          <order attribute="cr07a_name" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Vista de búsqueda avanzada de Facturacion" languagecode="3082" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

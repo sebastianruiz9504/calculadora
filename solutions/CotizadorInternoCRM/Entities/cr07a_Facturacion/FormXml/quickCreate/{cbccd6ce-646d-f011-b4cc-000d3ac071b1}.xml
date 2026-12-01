@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{cbccd6ce-646d-f011-b4cc-000d3ac071b1}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab id="F931FFE2-B873-473F-8F95-9502F0AA3F5E" name="tab_1" showlabel="false" labelid="{20224593-3f11-4b7c-a59b-2c3f6531c87f}">
+          <labels>
+            <label description="Nueva pestaña" languagecode="3082" />
+          </labels>
+          <columns>
+            <column width="34%">
+              <sections>
+                <section id="0C655D4E-C6E3-424E-9AF5-71E72D30D12E" name="tab_1_column_1_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{a6f0a6b6-adff-4b24-8a38-e7ce8dc745dc}">
+                  <labels>
+                    <label description="Ingresar Pago" languagecode="3082" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8ca2f1a8-a9a2-4059-8a3b-e9ae2a5aa4f4}" locklevel="0" colspan="1" rowspan="1" labelid="{6aa5925f-c320-4de4-ad3f-c86e3bc15aac}">
+                        <labels>
+                          <label description="Codigo" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_codigo" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cr07a_codigo" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{75544fb8-a37a-4ea8-b12f-58f0fb205867}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Centro de costo" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_centrocostoref" datafieldname="cr07a_centrocostoref" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e4b0446c-93cb-4b56-93d2-c5fc5fbdf225}" locklevel="0" colspan="1" rowspan="1" labelid="{50de2424-cc20-4d8c-b423-3d8848473102}">
+                        <labels>
+                          <label description="Valor Pago" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_valorpago" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_valorpago" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f39d6caf-1cc4-4836-bf0c-e1af41f4eedc}" locklevel="0" colspan="1" rowspan="1" labelid="{d8a799ba-eba3-4333-bca2-29db382ba7e5}">
+                        <labels>
+                          <label description="ReteIVA %" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_reteivavalor" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_reteivavalor" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{711fe022-205a-42c1-a12c-5b4652858850}" locklevel="0" colspan="1" rowspan="1" labelid="{67774a96-26a8-43b5-9cb5-4ead5873d983}">
+                        <labels>
+                          <label description="RTE FTE %" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_retefuentevalor" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_retefuentevalor" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{536fa6f3-1f06-419e-8a52-c86a273b4d3c}" locklevel="0" colspan="1" rowspan="1" labelid="{c653b528-fe90-4d38-8f05-ae4d686d0cd1}">
+                        <labels>
+                          <label description="ReteICA" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_reteica" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_reteica" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{798b8282-8457-4b10-85b4-7eaa9696dd4b}" locklevel="0" colspan="1" rowspan="1" labelid="{08695438-35e6-4792-b8a9-ab3ba591e155}">
+                        <labels>
+                          <label description="Fecha de Pago" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_fechadepago" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="cr07a_fechadepago" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="02DECBA0-3AE2-484D-A19F-C5353AF4F4F2" name="tab_1_column_2_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" visible="false" labelid="{8e9386a2-1a7c-4e62-b52c-cde0e7ebc0b5}">
+                  <labels>
+                    <label description="Nueva sección" languagecode="3082" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="266FE48D-4D04-4E9A-8C5A-7DEF9A2F059B" labelid="{852bc7ce-b175-4881-a855-c6779d3f1834}">
+                        <labels>
+                          <label description="" languagecode="3082" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="46FD66EA-B686-41D9-AAE0-C565BD78EC1F" name="tab_1_column_3_section_1" columns="1" showlabel="true" showbar="false" IsUserDefined="0" labelwidth="130" visible="false" labelid="{83409582-887c-43e4-8f4d-f8aeee2c10d6}">
+                  <labels>
+                    <label description="Nueva sección" languagecode="3082" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="07C04A4E-A482-45CC-BAB7-7FCA3CD02938" labelid="{94c11809-d4ed-4662-a731-c3d47abef82a}">
+                        <labels>
+                          <label description="" languagecode="3082" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="1" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Facturacion formulario de creación rápida" languagecode="3082" />
+    </LocalizedNames>
+  </systemform>
+</forms>

@@ -78,6 +78,7 @@
       </Addresses>
     </Publisher>
     <RootComponents>
+      <RootComponent type="1" schemaName="cr07a_centrodecosto" behavior="0" />
       <RootComponent type="1" schemaName="cr07a_cierreflujocajabanco" behavior="0" />
       <RootComponent type="1" schemaName="cr07a_clasificacionflujodirecto" behavior="0" />
       <RootComponent type="1" schemaName="cr07a_cliente" behavior="0" />
@@ -87,7 +88,11 @@
       <RootComponent type="1" schemaName="cr07a_crmhistorialetapa" behavior="0" />
       <RootComponent type="1" schemaName="cr07a_crmnegocio" behavior="0" />
       <RootComponent type="1" schemaName="cr07a_empleado" behavior="2" />
-      <RootComponent type="1" schemaName="cr07a_gastodelaempresa" behavior="2" />
+      <RootComponent type="1" schemaName="cr07a_facturacion" behavior="1" />
+      <RootComponent type="1" schemaName="cr07a_gastodelaempresa" behavior="0" />
+      <RootComponent type="1" schemaName="cr07a_gastodistribucion" behavior="0" />
+      <RootComponent type="1" schemaName="cr07a_gastoregla" behavior="0" />
+      <RootComponent type="1" schemaName="cr07a_gastorevision" behavior="0" />
       <RootComponent type="1" schemaName="cr07a_movimientomanualbanco" behavior="0" />
       <RootComponent type="1" schemaName="cr07a_negocioscomerciales" behavior="1" />
       <RootComponent type="1" schemaName="cr07a_saldoflujodirecto" behavior="0" />
@@ -175,6 +180,10 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="cr07a_contratosboris" displayName="Contratos Boris" solution="Active" />
+        <Dependent type="1" schemaName="cr07a_centrodecosto" displayName="Centro de costo" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="cr07a_contratosboris" displayName="Contratos Boris" solution="Active" />
         <Dependent type="1" schemaName="cr07a_cliente" displayName="Cliente" />
       </MissingDependency>
       <MissingDependency>
@@ -199,11 +208,7 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="cr07a_facturacion" displayName="Facturacion" solution="Active" />
-        <Dependent type="1" schemaName="cr07a_cliente" displayName="Cliente" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="cr07a_gastodelaempresa" displayName="Gasto de la Empresa" solution="Active" />
-        <Dependent type="1" schemaName="cr07a_gastodelaempresa" displayName="Gasto de la Empresa" />
+        <Dependent type="1" schemaName="cr07a_facturacion" displayName="Facturacion" />
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="cr07a_hardware" displayName="Hardware" solution="Active" />
@@ -247,11 +252,19 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="cr07a_productoscopiers" displayName="Productos COPIERS" solution="Active" />
+        <Dependent type="1" schemaName="cr07a_centrodecosto" displayName="Centro de costo" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="cr07a_productoscopiers" displayName="Productos COPIERS" solution="Active" />
         <Dependent type="1" schemaName="cr07a_cliente" displayName="Cliente" />
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="cr07a_reportescloud" displayName="Reportes Cloud" solution="Active" />
         <Dependent type="1" schemaName="cr07a_cliente" displayName="Cliente" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="cr07a_salesperformancerecord" displayName="Productos CLOUD" solution="Active" />
+        <Dependent type="1" schemaName="cr07a_centrodecosto" displayName="Centro de costo" />
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="cr07a_salesperformancerecord" displayName="Productos CLOUD" solution="Active" />
@@ -302,6 +315,10 @@
         <Dependent type="1" schemaName="cr07a_cliente" displayName="Cliente" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="10" schemaName="cr07a_Cliente_cr07a_clientenit_cr07a_Facturacion" displayName="cr07a_Cliente_cr07a_clientenit_cr07a_Facturacion" parentSchemaName="cr07a_cliente" parentDisplayName="Cliente" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="2" schemaName="cr07a_cliente" displayName="Cliente" parentSchemaName="cr07a_contractrecord1" parentDisplayName="Puntaje" solution="Active" />
         <Dependent type="92" id="{4e568247-d0b5-f111-aaae-70a8a5a95cf5}" />
       </MissingDependency>
@@ -326,24 +343,320 @@
         <Dependent type="93" id="{fcbdfc54-d0b5-f111-aaae-70a8a5a95cf5}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="2" schemaName="cr07a_clientenit" displayName="Cliente" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_clientenit" displayName="Cliente" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturas en mora" displayName="Facturas en mora" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{36644811-da67-f011-bec3-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_clientenit" displayName="Cliente" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_clientenit" displayName="Cliente" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_codigo" displayName="Codigo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Facturacion formulario de creación rápida" parentDisplayName="Facturacion" id="{cbccd6ce-646d-f011-b4cc-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="2" schemaName="cr07a_contractstartdate" displayName="Inicio Contrato" parentSchemaName="cr07a_contractrecord1" parentDisplayName="Puntaje" solution="Active" />
         <Dependent type="92" id="{4e568247-d0b5-f111-aaae-70a8a5a95cf5}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cr07a_contractstartdate" displayName="Inicio Contrato" parentSchemaName="cr07a_contractrecord1" parentDisplayName="Puntaje" solution="Active" />
         <Dependent type="92" id="{7debd23f-d0b5-f111-aaae-70a8a5a95cf5}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_diferencia" displayName="Diferencia" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_diferencia" displayName="Diferencia" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_diferencia" displayName="Diferencia" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cr07a_esprimercontratoconelcliente" displayName="Es primer contrato con el cliente?" parentSchemaName="cr07a_contractrecord1" parentDisplayName="Puntaje" solution="Active" />
         <Dependent type="92" id="{7debd23f-d0b5-f111-aaae-70a8a5a95cf5}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="2" schemaName="cr07a_estadodecrucedepago" displayName="Estado De Cruce de Pago" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_estadodeseguimiento" displayName="Estado de Seguimiento" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturas en mora" displayName="Facturas en mora" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{36644811-da67-f011-bec3-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_facturacionid" displayName="Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_facturacionid" displayName="Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturas en mora" displayName="Facturas en mora" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{36644811-da67-f011-bec3-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_facturacionid" displayName="Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista de búsqueda avanzada de Facturacion" displayName="Vista de búsqueda avanzada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{9c901645-2dec-4a5c-8bfa-aea1e5fdbd89}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_facturacionid" displayName="Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista de búsqueda de Facturacion" displayName="Vista de búsqueda de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{b2a30e5b-9a9b-4473-8b58-482ef3afecd5}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_facturacionid" displayName="Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion inactivo" displayName="Facturacion inactivo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{befeac58-7dad-4ddc-9dd7-04c1e03c5883}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_facturacionid" displayName="Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_fechadeemision" displayName="Fecha de Emisión" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_fechadeemision" displayName="Fecha de Emisión" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturas en mora" displayName="Facturas en mora" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{36644811-da67-f011-bec3-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_fechadeemision" displayName="Fecha de Emisión" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_fechadeemision" displayName="Fecha de Emisión" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_fechadepago" displayName="Fecha de Pago" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_fechadepago" displayName="Fecha de Pago" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_fechadepago" displayName="Fecha de Pago" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_fechadepago" displayName="Fecha de Pago" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Facturacion formulario de creación rápida" parentDisplayName="Facturacion" id="{cbccd6ce-646d-f011-b4cc-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_fechadesuspension" displayName="Fecha de Suspensión" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturas en mora" displayName="Facturas en mora" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{36644811-da67-f011-bec3-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_fechavencimiento" displayName="Fecha Vencimiento" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturas en mora" displayName="Facturas en mora" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{36644811-da67-f011-bec3-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_fechavencimiento" displayName="Fecha Vencimiento" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_iva" displayName="IVA%" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_ivavalor" displayName="IVA VALOR" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_ivavalor" displayName="IVA VALOR" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_name" displayName="Numero Factura" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_name" displayName="Numero Factura" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturas en mora" displayName="Facturas en mora" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{36644811-da67-f011-bec3-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_name" displayName="Numero Factura" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista de búsqueda avanzada de Facturacion" displayName="Vista de búsqueda avanzada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{9c901645-2dec-4a5c-8bfa-aea1e5fdbd89}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_name" displayName="Numero Factura" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista de búsqueda de Facturacion" displayName="Vista de búsqueda de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{b2a30e5b-9a9b-4473-8b58-482ef3afecd5}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_name" displayName="Numero Factura" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion inactivo" displayName="Facturacion inactivo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{befeac58-7dad-4ddc-9dd7-04c1e03c5883}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_name" displayName="Numero Factura" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_name" displayName="Numero Factura" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="2" schemaName="cr07a_name" displayName="Name" parentSchemaName="cr07a_negocioscomerciales" parentDisplayName="negocioscomerciales" solution="Active" />
         <Dependent type="10" schemaName="cr07a_NegociosComerciales_ParentRecord" displayName="cr07a_NegociosComerciales_ParentRecord" parentSchemaName="cr07a_negocioscomerciales" parentDisplayName="negocioscomerciales" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="2" schemaName="cr07a_nitempresa" displayName="NIT - Empresa" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_observaciones" displayName="Observaciones" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_observaciones" displayName="Observaciones" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_publicurl" displayName="Public URL" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_publicurl" displayName="Public URL" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturas en mora" displayName="Facturas en mora" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{36644811-da67-f011-bec3-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_publicurl" displayName="Public URL" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_retefuentevalor" displayName="RTE FTE %" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_retefuentevalor" displayName="RTE FTE %" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_retefuentevalor" displayName="RTE FTE %" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_retefuentevalor" displayName="RTE FTE %" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Facturacion formulario de creación rápida" parentDisplayName="Facturacion" id="{cbccd6ce-646d-f011-b4cc-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_reteica" displayName="ReteICA" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_reteica" displayName="ReteICA" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_reteica" displayName="ReteICA" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_reteica" displayName="ReteICA" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Facturacion formulario de creación rápida" parentDisplayName="Facturacion" id="{cbccd6ce-646d-f011-b4cc-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_reteicavalor" displayName="Reteica VALOR" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_reteicavalor" displayName="Reteica VALOR" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_reteivavalor" displayName="ReteIVA %" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_reteivavalor" displayName="ReteIVA %" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_reteivavalor" displayName="ReteIVA %" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_reteivavalor" displayName="ReteIVA %" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Facturacion formulario de creación rápida" parentDisplayName="Facturacion" id="{cbccd6ce-646d-f011-b4cc-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_rteftevalor" displayName="RTE FTE Valor" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_rteftevalor" displayName="RTE FTE Valor" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_rteivavalor" displayName="RTE IVA Valor" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_rteivavalor" displayName="RTE IVA Valor" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="2" schemaName="cr07a_scenarioid" displayName="scenarioid" parentSchemaName="cr07a_negocioscomerciales" parentDisplayName="negocioscomerciales" solution="Active" />
         <Dependent type="14" schemaName="cr07a_negocioscomerciales_scenarioid_key" displayName="cr07a_NegociosComerciales_ScenarioId_Key" parentSchemaName="cr07a_negocioscomerciales" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_totalfactura" displayName="Total Factura" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_totalfactura" displayName="Total Factura" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturas en mora" displayName="Facturas en mora" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{36644811-da67-f011-bec3-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_totalfactura" displayName="Total Factura" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_totalfactura" displayName="Total Factura" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_valorpago" displayName="Valor Pago" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_valorpago" displayName="Valor Pago" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturas en mora" displayName="Facturas en mora" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{36644811-da67-f011-bec3-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_valorpago" displayName="Valor Pago" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_valorpago" displayName="Valor Pago" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_valorpago" displayName="Valor Pago" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Facturacion formulario de creación rápida" parentDisplayName="Facturacion" id="{cbccd6ce-646d-f011-b4cc-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_vertical" displayName="Vertical" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_vertical" displayName="Vertical" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturas en mora" displayName="Facturas en mora" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{36644811-da67-f011-bec3-000d3ac071b1}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_vertical" displayName="Vertical" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cr07a_vertical" displayName="Vertical" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="createdon" displayName="Fecha de creación" parentSchemaName="cr07a_contractrecord1" parentDisplayName="Puntaje" solution="Active" />
@@ -352,6 +665,38 @@
       <MissingDependency>
         <Required type="2" schemaName="createdon" displayName="Fecha de creación" parentSchemaName="cr07a_contractrecord1" parentDisplayName="Puntaje" solution="Active" />
         <Dependent type="92" id="{7debd23f-d0b5-f111-aaae-70a8a5a95cf5}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="createdon" displayName="Fecha de creación" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista de búsqueda avanzada de Facturacion" displayName="Vista de búsqueda avanzada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{9c901645-2dec-4a5c-8bfa-aea1e5fdbd89}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="createdon" displayName="Fecha de creación" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista de búsqueda de Facturacion" displayName="Vista de búsqueda de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{b2a30e5b-9a9b-4473-8b58-482ef3afecd5}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="createdon" displayName="Fecha de creación" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion inactivo" displayName="Facturacion inactivo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{befeac58-7dad-4ddc-9dd7-04c1e03c5883}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ownerid" displayName="Propietario" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="60" displayName="Información" parentDisplayName="Facturacion" id="{4228f0fc-fef1-4df9-98c0-f595def58d26}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="statecode" displayName="Estado" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista asociada de Facturacion" displayName="Vista asociada de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{1dab60ef-2773-4b3a-a63d-c43f18a08502}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="statecode" displayName="Estado" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Vista de búsqueda de Facturacion" displayName="Vista de búsqueda de Facturacion" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{b2a30e5b-9a9b-4473-8b58-482ef3afecd5}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="statecode" displayName="Estado" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion inactivo" displayName="Facturacion inactivo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{befeac58-7dad-4ddc-9dd7-04c1e03c5883}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="statecode" displayName="Estado" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" solution="Active" />
+        <Dependent type="26" schemaName="Facturacion activo" displayName="Facturacion activo" parentSchemaName="cr07a_facturacion" parentDisplayName="Facturacion" id="{e96106d5-cdb5-48a6-8c69-0a2cf1098c79}" />
       </MissingDependency>
     </MissingDependencies>
   </SolutionManifest>
