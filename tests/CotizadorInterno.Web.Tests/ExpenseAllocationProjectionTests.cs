@@ -33,6 +33,18 @@ public class ExpenseAllocationProjectionTests
     }
 
     [Fact]
+    public void HistoricalUnitPercentagesRemainVisibleUntilAllSubdivisionsAreChosen()
+    {
+        var draft=Snapshot("draft",new("101",33.33m),new("101-01",16.67m),new("102",50m));
+        var fields=ExpenseAllocationProjection.Build(draft);
+        Assert.Equal(50m,fields["cr07a_porcentajecloud"]);
+        Assert.Equal(50m,fields["cr07a_porcentajecopiers"]);
+        Assert.Equal(0m,fields["cr07a_porcentajeboris"]);
+        Assert.Equal(ExpenseAllocationProjection.Draft,fields[ExpenseAllocationProjection.ReviewField]);
+        Assert.Throws<InvalidOperationException>(()=>ExpenseAllocationProjection.Build(draft with {Status="confirmed"}));
+    }
+
+    [Fact]
     public void PartialDraftKeepsItsActualPercentAndZeroForUnusedUnits()
     {
         var result = ExpenseAllocationProjection.Build(Snapshot("draft", new("101-01", 33.33m), new("101-03", 6.67m)));

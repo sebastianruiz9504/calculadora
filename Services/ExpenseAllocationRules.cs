@@ -23,10 +23,13 @@ public static class ExpenseAllocationRules
     public static DateOnly Monday(DateTimeOffset utc) { var day=DateOnly.FromDateTime(Bogota(utc).DateTime);return day.AddDays(-(((int)day.DayOfWeek+6)%7)); }
     public static DateTimeOffset DayStart(DateOnly day) => new(day.ToDateTime(TimeOnly.MinValue),TimeSpan.FromHours(-5));
 
+    public static bool IsUnitOnly(string? code) => code is not null && Units.ContainsKey(code);
+
     public static IReadOnlyList<ExpenseShare> Allocate(decimal basis, IEnumerable<ExpenseShare> requested, IEnumerable<ExpenseCenter> centers, bool confirm)
     {
         var list=requested.ToList();var valid=centers.Select(c=>c.Code).ToHashSet();
-        if(list.Count>35 || list.Any(s=>!valid.Contains(s.Code)))throw new InvalidOperationException("Selecciona un centro y una subdivisión válidos.");
+        if(list.Count>35 || list.Any(s=>s is null || (!valid.Contains(s.Code) && !(IsUnitOnly(s.Code) && centers.Any(c=>c.Code.StartsWith(s.Code+"-",StringComparison.Ordinal))))))throw new InvalidOperationException("Selecciona un centro y una subdivisión válidos.");
+        if(confirm && list.Any(s=>IsUnitOnly(s.Code)))throw new InvalidOperationException("Selecciona la subdivisión de cada centro antes de enviar la revisión.");
         if(list.Select(s=>s.Code).Distinct().Count()!=list.Count)throw new InvalidOperationException("Cada centro y subdivisión debe aparecer una sola vez.");
         if(list.Any(s=>s.Percent<0 || s.Percent>100 || decimal.Round(s.Percent,2)!=s.Percent))throw new InvalidOperationException("Usa porcentajes de 0 a 100 con máximo dos decimales.");
         list=list.Where(s=>s.Percent>0).ToList();var sum=list.Sum(s=>s.Percent);
@@ -43,7 +46,7 @@ public static class ExpenseAllocationRules
         if(row.Saved is { } saved) {
             row.Shares=saved.Shares;row.RuleId=saved.RuleId;
             if(saved.Base!=row.Base) {row.Status="changed";row.Reason="La base del gasto cambió. Revisa y vuelve a enviar la distribución.";try {row.Shares=Allocate(row.Base,saved.Shares,catalog.Centers,false);}catch(InvalidOperationException){row.Shares=[];row.Reason="El reparto anterior contiene un centro inactivo. Selecciona los centros actuales.";}}
-            else {row.Status=saved.Status;row.Reason=saved.Status=="confirmed"?$"Revisado por {saved.Author}":"Borrador guardado. Falta enviar la revisión.";}
+            else {row.Status=saved.Status;row.Reason=saved.Status=="confirmed"?$"Revisado por {saved.Author}":saved.Shares.Any(s=>IsUnitOnly(s.Code))?"Porcentajes guardados por centro. Selecciona las subdivisiones antes de enviar la revisión.":"Borrador guardado. Falta enviar la revisión.";}
             return;
         }
         if(row.Category is null) {row.Reason="Asigna una categoría al gasto antes de crear una regla.";return;}

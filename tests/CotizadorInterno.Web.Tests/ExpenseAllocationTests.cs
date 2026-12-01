@@ -37,6 +37,22 @@ public class ExpenseAllocationTests
         Assert.Equal(333.3m,Assert.Single(ExpenseAllocationRules.Allocate(1000,shares,Centers,false)).Amount);
         Assert.Throws<InvalidOperationException>(()=>ExpenseAllocationRules.Allocate(1000,shares,Centers,true));
     }
+    [Fact] public void HistoricalUnitDraftPreservesPercentagesWithoutChoosingASubdivision()
+    {
+        var shares=ExpenseAllocationRules.Allocate(1932000m,[new("101",43.53m),new("102",56.47m)],Centers,false);
+        Assert.Equal(new[]{"101","102"},shares.Select(s=>s.Code));
+        Assert.Equal(1932000m,shares.Sum(s=>s.Amount));
+        var row=Row();row.Saved=new(row.Base,1,"draft","Migración histórica",DateTimeOffset.UtcNow,"","",shares);
+        ExpenseAllocationRules.Propose(row,Catalog(Rule()));
+        Assert.Equal("draft",row.Status);Assert.Contains("subdivisiones",row.Reason);Assert.Equal(shares,row.Shares);
+        Assert.Contains("subdivisión",Assert.Throws<InvalidOperationException>(()=>ExpenseAllocationRules.Allocate(1932000m,shares,Centers,true)).Message);
+    }
+    [Fact] public void UnitDraftStillRejectsUnknownOrInactiveUnitsAndCannotBecomeAnAutomaticRule()
+    {
+        Assert.Throws<InvalidOperationException>(()=>ExpenseAllocationRules.Allocate(100,[new("106",100)],Centers,false));
+        Assert.Throws<InvalidOperationException>(()=>ExpenseAllocationRules.Allocate(100,[new("101",100)],Centers.Where(c=>c.Unit!="Cloud"),false));
+        var row=Row();ExpenseAllocationRules.Propose(row,Catalog(Rule(code:"101")));Assert.Equal("pending",row.Status);
+    }
     [Fact] public void RejectsDuplicatesUnknownCentersAndPercentagesOutsidePrecision()
     {
         foreach(var shares in new ExpenseShare[][]{[new("101-01",50),new("101-01",50)],[new("106-01",100)],[new("101-01",100.01m)],[new("101-01",99.999m)],[new("101-01",-1)]})

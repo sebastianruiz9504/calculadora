@@ -17,9 +17,10 @@
     const token = $('expenseApp').querySelector('[name=__RequestVerificationToken]').value;
     const sum = shares => Math.round(shares.reduce((n, s) => n + Number(s.percent || 0), 0) * 100) / 100;
     const center = code => state.catalog?.centers.find(c => c.code === code);
-    const centerLabel = code => center(code)?.name || code;
+    const unitLabel = code => state.catalog?.centers.find(c => c.code.startsWith(code.slice(0, 3) + '-'))?.unit || code;
+    const centerLabel = code => center(code)?.name || (code.length === 3 ? unitLabel(code) + ' · Subdivisión pendiente' : code);
     const categoryOptions = (blank = 'Todas las categorías') => `<option value="">${esc(blank)}</option>` + Object.entries(state.catalog.categories).sort((a, b) => a[1].localeCompare(b[1], 'es')).map(([key, name]) => `<option value="${key}">${esc(name)}</option>`).join('');
-    const eligible = row => row.hasBase && row.status !== 'confirmed' && row.saved?.status !== 'confirmed' && sum(row.shares) === 100;
+    const eligible = row => row.hasBase && row.status !== 'confirmed' && row.saved?.status !== 'confirmed' && sum(row.shares) === 100 && row.shares.every(s => center(s.code));
 
     async function api(action, data, signal) {
         const options = { credentials: 'same-origin', headers: { 'Accept': 'application/json' }, signal, cache: 'no-store' };
@@ -63,7 +64,7 @@
     }
     function distribution(shares, full = false) {
         if (!shares?.length) return '<span class="ea-muted">Por distribuir</span>';
-        const groups = full ? shares.map(s => ({ code: s.code, name: centerLabel(s.code), percent: s.percent })) : Object.values(shares.reduce((a, s) => { const unit = s.code.slice(0, 3); a[unit] ||= { code: unit, name: center(s.code)?.unit || unit, percent: 0 }; a[unit].percent += s.percent; return a; }, {}));
+        const groups = full ? shares.map(s => ({ code: s.code, name: centerLabel(s.code), percent: s.percent })) : Object.values(shares.reduce((a, s) => { const unit = s.code.slice(0, 3); a[unit] ||= { code: unit, name: unitLabel(unit), percent: 0 }; a[unit].percent += s.percent; return a; }, {}));
         return '<div class="ea-chips">' + groups.map(s => `<span class="ea-chip unit-${esc(s.code.slice(0, 3))}">${esc(s.name)} ${percent(s.percent)}</span>`).join('') + '</div><div class="ea-split-bar" aria-hidden="true">' + groups.map(s => `<span class="unit-${esc(s.code.slice(0, 3))}" style="width:${Math.max(0, Math.min(100, s.percent))}%"></span>`).join('') + '</div>';
     }
     function renderRows() {
@@ -139,20 +140,20 @@
         const units = [...new Map(state.catalog.centers.map(c => [c.code.slice(0, 3), c.unit])).entries()];
         $('eaShares').innerHTML = state.shares.length ? state.shares.map((s, i) => {
             const unit = s.code.slice(0, 3);
-            return `<div class="ea-share unit-${esc(unit)}" data-share="${i}"><label>Centro de costo<select class="ea-share-unit" data-field="unit" aria-label="Centro de costo ${i + 1}">${units.map(([code, name]) => `<option value="${code}" ${code === unit ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label><label>Subdivisión<select data-field="code" aria-label="Subdivisión ${i + 1}">${state.catalog.centers.filter(c => c.code.startsWith(unit + '-')).map(c => `<option value="${esc(c.code)}" ${c.code === s.code ? 'selected' : ''}>${esc(c.area)} · ${esc(c.code)}</option>`).join('')}</select></label><label>Porcentaje<input data-field="percent" type="number" min="0" max="100" step="0.01" value="${s.percent}" aria-label="Porcentaje ${i + 1}" /></label><output class="ea-share-amount" aria-label="Valor calculado ${i + 1}"></output><button type="button" class="ea-remove" data-remove="${i}" aria-label="Quitar destino ${i + 1}">×</button></div>`;
+            return `<div class="ea-share unit-${esc(unit)}" data-share="${i}"><label>Centro de costo<select class="ea-share-unit" data-field="unit" aria-label="Centro de costo ${i + 1}">${units.map(([code, name]) => `<option value="${code}" ${code === unit ? 'selected' : ''}>${esc(name)}</option>`).join('')}</select></label><label>Subdivisión<select data-field="code" aria-label="Subdivisión ${i + 1}">${!center(s.code) ? `<option value="${esc(unit)}" selected>Pendiente</option>` : ''}${state.catalog.centers.filter(c => c.code.startsWith(unit + '-')).map(c => `<option value="${esc(c.code)}" ${c.code === s.code ? 'selected' : ''}>${esc(c.area)} · ${esc(c.code)}</option>`).join('')}</select></label><label>Porcentaje<input data-field="percent" type="number" min="0" max="100" step="0.01" value="${s.percent}" aria-label="Porcentaje ${i + 1}" /></label><output class="ea-share-amount" aria-label="Valor calculado ${i + 1}"></output><button type="button" class="ea-remove" data-remove="${i}" aria-label="Quitar destino ${i + 1}">×</button></div>`;
         }).join('') : '<p class="ea-muted ea-empty">Agrega un destino para empezar a distribuir.</p>';
         $('eaAddShare').disabled = state.shares.length >= state.catalog.centers.length || state.busy;
         updateAmounts();
     }
     function updateAmounts() {
-        const total = sum(state.shares), amounts = calculated(), duplicate = new Set(state.shares.map(s => s.code)).size !== state.shares.length;
+        const total = sum(state.shares), amounts = calculated(), duplicate = new Set(state.shares.map(s => s.code)).size !== state.shares.length, unresolved = state.shares.some(s => !center(s.code));
         $('eaShares').querySelectorAll('.ea-share-amount').forEach((node, i) => node.textContent = state.editor.type === 'rule' ? '' : money(amounts[i]));
         $('eaPercent').textContent = percent(total); $('eaProgress').setAttribute('aria-valuenow', String(total)); $('eaProgress').firstElementChild.style.width = Math.max(0, Math.min(100, total)) + '%';
-        $('eaProgress').parentElement.classList.toggle('ea-complete', total === 100 && !duplicate);
+        $('eaProgress').parentElement.classList.toggle('ea-complete', total === 100 && !duplicate && !unresolved);
         $('eaProgress').parentElement.classList.toggle('ea-invalid', total > 100 || duplicate);
-        $('eaRemaining').textContent = duplicate ? 'Hay destinos repetidos. Unifica sus porcentajes.' : total === 100 ? 'Distribución completa. Lista para confirmar.' : total > 100 ? `El reparto excede el total en ${percent(total - 100)}.` : `Falta distribuir ${percent(100 - total)}.`;
+        $('eaRemaining').textContent = duplicate ? 'Hay destinos repetidos. Unifica sus porcentajes.' : unresolved ? 'Selecciona las subdivisiones para confirmar.' : total === 100 ? 'Distribución completa. Lista para confirmar.' : total > 100 ? `El reparto excede el total en ${percent(total - 100)}.` : `Falta distribuir ${percent(100 - total)}.`;
         const valid = !duplicate && state.shares.every(s => Number.isFinite(s.percent) && s.percent >= 0 && s.percent <= 100 && Math.abs(s.percent * 100 - Math.round(s.percent * 100)) < 0.00001);
-        $('eaConfirm').disabled = state.busy || total !== 100 || !valid || state.editor.row?.hasBase === false;
+        $('eaConfirm').disabled = state.busy || total !== 100 || !valid || unresolved || state.editor.row?.hasBase === false;
         $('eaDraft').disabled = state.busy || total > 100 || !valid || state.editor.row?.hasBase === false;
     }
     function closeDialog(id) { if (state.busy) return; if (id === 'eaEditor' && signature() !== state.initial && !window.confirm('Tienes cambios sin guardar. ¿Quieres cerrar y descartarlos?')) return; $(id).close(); }
@@ -225,7 +226,7 @@
     $('eaSaveRule').addEventListener('change', e => { $('eaRuleFields').hidden = !e.target.checked; if (e.target.checked) $('eaRuleName').focus(); });
     $('eaAddShare').addEventListener('click', () => { const code = state.catalog.centers.find(c => c.code.endsWith('-01') && !state.shares.some(s => s.code === c.code))?.code || state.catalog.centers.find(c => !state.shares.some(s => s.code === c.code))?.code; if (code) { state.shares.push({ code, percent: 0 }); renderShares(); $('eaShares').lastElementChild.querySelector('select').focus(); } });
     $('eaShares').addEventListener('input', e => { if (e.target.dataset.field !== 'percent') return; const index = Number(e.target.closest('[data-share]').dataset.share); state.shares[index].percent = Number(e.target.value); updateAmounts(); });
-    $('eaShares').addEventListener('change', e => { const field = e.target.dataset.field; if (!['unit', 'code'].includes(field)) return; const index = Number(e.target.closest('[data-share]').dataset.share); if (field === 'unit') { const suffix = state.shares[index].code.slice(3); state.shares[index].code = state.catalog.centers.find(c => c.code === e.target.value + suffix)?.code || state.catalog.centers.find(c => c.code.startsWith(e.target.value + '-')).code; } else state.shares[index].code = e.target.value; renderShares(); });
+    $('eaShares').addEventListener('change', e => { const field = e.target.dataset.field; if (!['unit', 'code'].includes(field)) return; const index = Number(e.target.closest('[data-share]').dataset.share); if (field === 'unit') { const suffix = state.shares[index].code.slice(3); state.shares[index].code = suffix ? state.catalog.centers.find(c => c.code === e.target.value + suffix)?.code || e.target.value : e.target.value; } else state.shares[index].code = e.target.value; renderShares(); });
     $('eaShares').addEventListener('click', e => { const button = e.target.closest('[data-remove]'); if (button) { state.shares.splice(Number(button.dataset.remove), 1); renderShares(); } });
     $('eaEditorForm').addEventListener('submit', e => { e.preventDefault(); if (!$('eaConfirm').disabled) void save(true); });
     $('eaDraft').addEventListener('click', () => void save(false)); $('eaHistory').addEventListener('click', () => void showHistory());

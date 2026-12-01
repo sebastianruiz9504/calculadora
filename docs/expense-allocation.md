@@ -43,6 +43,10 @@ Los cinco decimales `cr07a_porcentajecloud`, `cr07a_porcentajecopiers`, `cr07a_p
 
 Las partidas son revisiones inmutables. Para informes, tomar solamente las partidas cuya revisión coincide con `cr07a_distribucionrevision` del gasto y cuyo estado sea `confirmed`; **no sumar todas las revisiones**. El snapshot vigente permite abrir el editor sin consultar las partidas. El historial carga las últimas 20 revisiones solo a petición.
 
+Un borrador puede contener un centro sin subdivisión (`101` a `105`). Conserva sus porcentajes e importes calculados, y la interfaz muestra **Subdivisión pendiente**. No se puede confirmar ni convertir en regla hasta seleccionar destinos completos. Las partidas de estos borradores conservan el código del centro y dejan el lookup de subdivisión vacío. No se atribuyen implícitamente a Ventas, Tecnología u otra área.
+
+La migración aprobada de 2026 recupera 870 repartos de Cloud/Copiers y conserva los otros 124 pendientes. `scripts/import_expense_legacy_percentages.py` exige el SHA-256 del listado aprobado, revalida los datos de origen y guarda porcentajes, snapshot, revisión y partidas en changesets con ETag. Usa identificadores deterministas para reanudar sin duplicar y deja los repartos como borradores con subdivisiones pendientes. Los importes originales se conservan; los importes distribuidos se calculan sobre la base antes de IVA. La conciliación de porcentajes también admite estos borradores.
+
 El servidor vuelve a leer el gasto y exige su ETag original. Porcentajes y valores se validan y calculan nuevamente; la interfaz no controla el importe guardado. Un changeset atómico guarda gasto, revisión y partidas. Cualquier conflicto cancela el lote. El redondeo usa dos decimales y asigna el residuo al destino con mayor porcentaje, conservando exactamente la suma, también en ajustes negativos.
 
 El permiso se valida en el controlador y los POST requieren antiforgery. Los datos se consultan con la aplicación de la calculadora, en el entorno Digital Tech; el catálogo no es público.

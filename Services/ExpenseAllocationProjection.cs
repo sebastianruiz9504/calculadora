@@ -30,7 +30,8 @@ public static class ExpenseAllocationProjection
 
         var shares = snapshot.Shares ?? [];
         if (shares.Any(share => share is null || share.Code is null ||
-                !System.Text.RegularExpressions.Regex.IsMatch(share.Code, "^10[1-5]-0[0-6]$") ||
+                !(System.Text.RegularExpressions.Regex.IsMatch(share.Code, "^10[1-5]-0[0-6]$") ||
+                  (snapshot.Status == "draft" && ExpenseAllocationRules.IsUnitOnly(share.Code))) ||
                 share.Percent < 0 || share.Percent > 100 || decimal.Round(share.Percent, 2) != share.Percent) ||
             shares.Select(share => share.Code).Distinct().Count() != shares.Count)
             throw new InvalidOperationException("La distribución contiene destinos o porcentajes inválidos.");
@@ -40,7 +41,7 @@ public static class ExpenseAllocationProjection
             throw new InvalidOperationException("La distribución confirmada debe sumar 100 %.");
 
         foreach (var (unit, field) in PercentageFields)
-            fields[field] = shares.Where(share => share.Code.StartsWith(unit + "-", StringComparison.Ordinal)).Sum(share => share.Percent);
+            fields[field] = shares.Where(share => share.Code == unit || share.Code.StartsWith(unit + "-", StringComparison.Ordinal)).Sum(share => share.Percent);
         fields[ReviewField] = snapshot.Status == "confirmed" ? Confirmed : Draft;
         return fields;
     }

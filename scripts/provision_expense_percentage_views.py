@@ -64,7 +64,8 @@ def projection(raw):
     for share in shares:
         code = share.get("code", "")
         amount = Decimal(str(share["percent"]))
-        if not re.fullmatch(r"10[1-5]-0[0-6]", code) or code in seen or not amount.is_finite() or not 0 <= amount <= 100 or amount.quantize(Decimal(".01")) != amount:
+        valid_code = bool(re.fullmatch(r"10[1-5]-0[0-6]", code) or (status == "draft" and code in FIELDS))
+        if not valid_code or code in seen or not amount.is_finite() or not 0 <= amount <= 100 or amount.quantize(Decimal(".01")) != amount:
             raise ValueError("Invalid allocation percentage or destination")
         seen.add(code)
         totals[code[:3]] += amount

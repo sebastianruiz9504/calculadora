@@ -217,7 +217,11 @@ public sealed partial class DataverseService : IExpenseAllocationRepository
             expenseUpdate["cr07a_distribucionjson"]=json;
             ops.Add(new(ExpenseSet+$"({row.Id})",expenseUpdate,row.ETag));
             ops.Add(new(ExpenseRevisionSet+$"({Guid.NewGuid()})",new Dictionary<string,object?> {["cr07a_name"]=$"{row.Number} · revisión {snapshot.Revision}",["cr07a_tipo"]="allocation",["cr07a_estado"]=snapshot.Status,["cr07a_autor"]=author,["cr07a_json"]=json,["cr07a_revision"]=snapshot.Revision,["cr07a_GastoRef@odata.bind"]=$"/cr07a_gastodelaempresas({row.Id})"},Create:true));
-            foreach(var share in shares)ops.Add(new(ExpenseLineSet+$"({Guid.NewGuid()})",new Dictionary<string,object?> {["cr07a_name"]=$"{row.Number} · {share.Code} · {snapshot.Revision}",["cr07a_codigo"]=share.Code,["cr07a_porcentaje"]=share.Percent,["cr07a_valor"]=share.Amount,["cr07a_revision"]=snapshot.Revision,["cr07a_estado"]=snapshot.Status,["cr07a_autor"]=author,["cr07a_GastoRef@odata.bind"]=$"/cr07a_gastodelaempresas({row.Id})",["cr07a_CentroRef@odata.bind"]=$"/cr07a_centrosdecosto({centers[share.Code].Id})"},Create:true));
+            foreach(var share in shares) {
+                var line=new Dictionary<string,object?> {["cr07a_name"]=$"{row.Number} · {share.Code} · {snapshot.Revision}",["cr07a_codigo"]=share.Code,["cr07a_porcentaje"]=share.Percent,["cr07a_valor"]=share.Amount,["cr07a_revision"]=snapshot.Revision,["cr07a_estado"]=snapshot.Status,["cr07a_autor"]=author,["cr07a_GastoRef@odata.bind"]=$"/cr07a_gastodelaempresas({row.Id})"};
+                if(centers.TryGetValue(share.Code,out var destination))line["cr07a_CentroRef@odata.bind"]=$"/cr07a_centrosdecosto({destination.Id})";
+                ops.Add(new(ExpenseLineSet+$"({Guid.NewGuid()})",line,Create:true));
+            }
         }
         await ExpenseBatchAsync(ops,ct);Interlocked.Increment(ref ExpenseCacheRevision);
         if(commands.Any(c=>c.Rule is not null))catalog=await ExpenseCatalogAsync(true,ct);
