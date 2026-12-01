@@ -107,20 +107,59 @@
                         <control id="cr07a_reteica" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_reteica" disabled="false" />
                       </cell>
                     </row>
+                  </rows>
+                </section>
+                <section id="{6d59bfe8-7a9c-46c7-a780-48365fc654a2}" name="expense_percentage_summary" showlabel="true" showbar="true" IsUserDefined="1" layout="varwidth" columns="2" labelwidth="210" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Distribución por centro de costo · Calculadora" languagecode="3082" />
+                  </labels>
+                  <rows>
                     <row>
-                      <cell id="{cc212fac-9743-45a0-9c3f-c0e45d9c1c8e}" locklevel="0" colspan="1" rowspan="1">
+                      <cell id="{247c6191-e87d-411d-8da2-893958ae9fb8}" showlabel="true">
                         <labels>
-                          <label description="CLOUD" languagecode="3082" />
+                          <label description="Cloud (%)" languagecode="3082" />
                         </labels>
-                        <control id="cr07a_cloud" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_cloud" disabled="false" />
+                        <control id="cr07a_porcentajecloud" datafieldname="cr07a_porcentajecloud" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" disabled="true" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{4ee9dbaf-3880-4a9f-a580-be6e527d5ece}" locklevel="0" colspan="1" rowspan="1">
+                      <cell id="{e3da445b-3b41-4ae3-9197-cd4d8ad1a750}" showlabel="true">
                         <labels>
-                          <label description="COPIERS" languagecode="3082" />
+                          <label description="Copiers (%)" languagecode="3082" />
                         </labels>
-                        <control id="cr07a_copiers" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cr07a_copiers" disabled="false" />
+                        <control id="cr07a_porcentajecopiers" datafieldname="cr07a_porcentajecopiers" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4fb32060-1b07-4acb-ba7b-6b49a8a88eb5}" showlabel="true">
+                        <labels>
+                          <label description="Boris (%)" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_porcentajeboris" datafieldname="cr07a_porcentajeboris" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7aec5b81-6a13-42b7-ae56-248a8eeb4170}" showlabel="true">
+                        <labels>
+                          <label description="Servicios Profesionales (%)" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_porcentajeserviciosprofesionales" datafieldname="cr07a_porcentajeserviciosprofesionales" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2414e2e1-95ca-433f-80a8-7b1ef4a1515d}" showlabel="true">
+                        <labels>
+                          <label description="Hardware (%)" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_porcentajehardware" datafieldname="cr07a_porcentajehardware" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fa249399-7c3b-40a2-a290-de85da1ca8fc}" showlabel="true">
+                        <labels>
+                          <label description="Revisión de distribución" languagecode="3082" />
+                        </labels>
+                        <control id="cr07a_distribucionrevisionestado" datafieldname="cr07a_distribucionrevisionestado" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" disabled="true" />
                       </cell>
                     </row>
                   </rows>

@@ -16,8 +16,12 @@
           <cell name="cr07a_folio" width="100" />
           <cell name="cr07a_fechaemision" width="124" />
           <cell name="cr07a_total" width="100" />
-          <cell name="cr07a_cloud" width="100" />
-          <cell name="cr07a_copiers" width="100" />
+          <cell name="cr07a_porcentajecloud" width="100" />
+          <cell name="cr07a_porcentajecopiers" width="105" />
+          <cell name="cr07a_porcentajeboris" width="100" />
+          <cell name="cr07a_porcentajeserviciosprofesionales" width="210" />
+          <cell name="cr07a_porcentajehardware" width="115" />
+          <cell name="cr07a_distribucionrevisionestado" width="165" />
           <cell name="cr07a_categoria" width="100" />
           <cell name="cr07a_retefuente" width="108" />
           <cell name="cr07a_reteica" width="100" />
@@ -43,14 +47,18 @@
           <attribute name="cr07a_fechaemision" />
           <attribute name="cr07a_total" />
           <order attribute="cr07a_fechaemision" descending="true" />
-          <attribute name="cr07a_cloud" />
-          <attribute name="cr07a_copiers" />
           <attribute name="cr07a_categoria" />
           <attribute name="cr07a_retefuente" />
           <attribute name="cr07a_reteica" />
           <attribute name="cr07a_ica" />
           <attribute name="cr07a_valorpago" />
           <attribute name="cr07a_fechadepago" />
+          <attribute name="cr07a_porcentajecloud" />
+          <attribute name="cr07a_porcentajecopiers" />
+          <attribute name="cr07a_porcentajeboris" />
+          <attribute name="cr07a_porcentajeserviciosprofesionales" />
+          <attribute name="cr07a_porcentajehardware" />
+          <attribute name="cr07a_distribucionrevisionestado" />
         </entity>
       </fetch>
     </fetchxml>
@@ -58,5 +66,8 @@
     <LocalizedNames>
       <LocalizedName description="Gastos de la Empresa activo" languagecode="3082" />
     </LocalizedNames>
+    <Descriptions>
+      <Description description="Los porcentajes se actualizan desde Distribución de gastos en la calculadora. Sin distribución guardada, los porcentajes permanecen vacíos." languagecode="3082" />
+    </Descriptions>
   </savedquery>
 </savedqueries>

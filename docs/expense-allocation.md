@@ -31,7 +31,11 @@ Las condiciones de una regla se combinan con AND. El concepto admite alternativa
 
 ## Persistencia y control de cambios
 
-Se añadieron a `cr07a_gastodelaempresa` solamente `cr07a_distribucionestado`, `cr07a_distribucionrevision` y `cr07a_distribucionjson`. Los importes, categorías, campos históricos Cloud/Copiers y demás datos originales no se sustituyen.
+En `cr07a_gastodelaempresa`, `cr07a_distribucionestado`, `cr07a_distribucionrevision` y `cr07a_distribucionjson` guardan la distribución vigente. Los importes, categorías, campos históricos Cloud/Copiers y demás datos originales se conservan.
+
+Las vistas de gastos y sus dos formularios principales muestran **Cloud (%)**, **Copiers (%)**, **Boris (%)**, **Servicios Profesionales (%)** y **Hardware (%)**, en lugar de los dos importes históricos. Cada porcentaje suma las subdivisiones de su centro. La columna **Revisión de distribución** distingue Pendiente, Borrador y Confirmado. Sin distribución guardada, los porcentajes están vacíos; en un reparto guardado, los centros sin participación muestran cero. Solo un confirmado debe sumar 100 %.
+
+Los cinco decimales `cr07a_porcentajecloud`, `cr07a_porcentajecopiers`, `cr07a_porcentajeboris`, `cr07a_porcentajeserviciosprofesionales` y `cr07a_porcentajehardware`, junto con `cr07a_distribucionrevisionestado`, se actualizan en el mismo changeset que el snapshot, sin consultas adicionales. Se muestran como solo lectura en los formularios: los porcentajes se editan desde la calculadora, conservando el historial. Una corrección también pone a cero los centros que dejaron de participar.
 
 - `cr07a_gastodistribucion`: partidas por gasto, centro, porcentaje, valor y revisión, con lookups reales a gasto y centro.
 - `cr07a_gastoregla`: reglas, vigencia, prioridad y porcentajes.
@@ -54,5 +58,7 @@ Una clave determinista semanal y `If-None-Match: *` impiden duplicados entre ins
 ## Aprovisionamiento y validación
 
 `scripts/provision_expense_allocation.py` usa el SDK Python oficial para datos y relaciones. Requiere sesión Azure CLI del tenant Digital Tech y los catálogos congelados de centros Siigo y gastos. Por defecto inspecciona; `--apply` ejecuta el esquema y las cargas. `--output` controla el respaldo. No modifica distribuciones históricas. La solución `CotizadorInternoCRM` exportada de producción queda desempacada en `solutions/CotizadorInternoCRM`, incluyendo las dependencias ya existentes de facturación y centros.
+
+`scripts/provision_expense_percentage_views.py` publica el resumen porcentual en modo `schema --apply`, lo verifica con `verify` y reconcilia el histórico con `backfill --apply`. El respaldo se guarda en `--output`. La reconciliación toma exclusivamente los snapshots guardados, actualiza las seis columnas del resumen con ETag y reintenta tras releer si hubo una edición concurrente; nunca convierte los antiguos importes Cloud/Copiers en porcentajes.
 
 Verificación: suite .NET, recorrido de navegador aislado sobre la vista Razor real (escritorio y móvil), consultas reales con el usuario de aplicación y prueba temporal de guardado con limpieza de sus propios registros. Se verifican cinco destinos, redondeo, borrador, confirmación, ajuste con motivo, conflictos de ETag, reglas, auditoría y reclamación única de correo. El correo real no se adelanta: comienza en la fecha programada.

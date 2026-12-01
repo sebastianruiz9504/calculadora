@@ -12,6 +12,12 @@
         <row name="cr07a_gastodelaempresa" id="cr07a_gastodelaempresaid">
           <cell name="cr07a_descripcion" width="300" />
           <cell name="createdon" width="125" />
+          <cell name="cr07a_porcentajecloud" width="100" />
+          <cell name="cr07a_porcentajecopiers" width="105" />
+          <cell name="cr07a_porcentajeboris" width="100" />
+          <cell name="cr07a_porcentajeserviciosprofesionales" width="210" />
+          <cell name="cr07a_porcentajehardware" width="115" />
+          <cell name="cr07a_distribucionrevisionestado" width="165" />
         </row>
       </grid>
     </layoutxml>
@@ -26,6 +32,12 @@
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <attribute name="cr07a_porcentajecloud" />
+          <attribute name="cr07a_porcentajecopiers" />
+          <attribute name="cr07a_porcentajeboris" />
+          <attribute name="cr07a_porcentajeserviciosprofesionales" />
+          <attribute name="cr07a_porcentajehardware" />
+          <attribute name="cr07a_distribucionrevisionestado" />
         </entity>
       </fetch>
     </fetchxml>
@@ -33,5 +45,8 @@
     <LocalizedNames>
       <LocalizedName description="Vista asociada de Gasto de la Empresa" languagecode="3082" />
     </LocalizedNames>
+    <Descriptions>
+      <Description description="Los porcentajes se actualizan desde Distribución de gastos en la calculadora. Sin distribución guardada, los porcentajes permanecen vacíos." languagecode="3082" />
+    </Descriptions>
   </savedquery>
 </savedqueries>

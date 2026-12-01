@@ -24,6 +24,12 @@
           <cell name="cr07a_reteica" width="100" />
           <cell name="cr07a_vertical" width="109" />
           <cell name="cr07a_categoria" width="100" />
+          <cell name="cr07a_porcentajecloud" width="100" />
+          <cell name="cr07a_porcentajecopiers" width="105" />
+          <cell name="cr07a_porcentajeboris" width="100" />
+          <cell name="cr07a_porcentajeserviciosprofesionales" width="210" />
+          <cell name="cr07a_porcentajehardware" width="115" />
+          <cell name="cr07a_distribucionrevisionestado" width="165" />
           <cell name="cr07a_excelkey" width="100" />
         </row>
       </grid>
@@ -49,6 +55,12 @@
           <attribute name="cr07a_excelkey" />
           <attribute name="cr07a_folio" />
           <attribute name="cr07a_prefijo" />
+          <attribute name="cr07a_porcentajecloud" />
+          <attribute name="cr07a_porcentajecopiers" />
+          <attribute name="cr07a_porcentajeboris" />
+          <attribute name="cr07a_porcentajeserviciosprofesionales" />
+          <attribute name="cr07a_porcentajehardware" />
+          <attribute name="cr07a_distribucionrevisionestado" />
         </entity>
       </fetch>
     </fetchxml>
@@ -56,5 +68,8 @@
     <LocalizedNames>
       <LocalizedName description="Vista Yolanda" languagecode="3082" />
     </LocalizedNames>
+    <Descriptions>
+      <Description description="Los porcentajes se actualizan desde Distribución de gastos en la calculadora. Sin distribución guardada, los porcentajes permanecen vacíos." languagecode="3082" />
+    </Descriptions>
   </savedquery>
 </savedqueries>

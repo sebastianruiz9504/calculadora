@@ -211,7 +211,11 @@ public sealed partial class DataverseService : IExpenseAllocationRepository
             }
             var snapshot=new ExpenseAllocationSnapshot(row.Base,row.Revision+1,command.Confirm?"confirmed":"draft",author,DateTimeOffset.UtcNow,command.Note.Trim(),ruleId,shares);
             var json=JsonSerializer.Serialize(snapshot,ExpenseJson);
-            ops.Add(new(ExpenseSet+$"({row.Id})",new Dictionary<string,object?> {["cr07a_distribucionestado"]=snapshot.Status,["cr07a_distribucionrevision"]=snapshot.Revision,["cr07a_distribucionjson"]=json},row.ETag));
+            var expenseUpdate=ExpenseAllocationProjection.Build(snapshot);
+            expenseUpdate["cr07a_distribucionestado"]=snapshot.Status;
+            expenseUpdate["cr07a_distribucionrevision"]=snapshot.Revision;
+            expenseUpdate["cr07a_distribucionjson"]=json;
+            ops.Add(new(ExpenseSet+$"({row.Id})",expenseUpdate,row.ETag));
             ops.Add(new(ExpenseRevisionSet+$"({Guid.NewGuid()})",new Dictionary<string,object?> {["cr07a_name"]=$"{row.Number} · revisión {snapshot.Revision}",["cr07a_tipo"]="allocation",["cr07a_estado"]=snapshot.Status,["cr07a_autor"]=author,["cr07a_json"]=json,["cr07a_revision"]=snapshot.Revision,["cr07a_GastoRef@odata.bind"]=$"/cr07a_gastodelaempresas({row.Id})"},Create:true));
             foreach(var share in shares)ops.Add(new(ExpenseLineSet+$"({Guid.NewGuid()})",new Dictionary<string,object?> {["cr07a_name"]=$"{row.Number} · {share.Code} · {snapshot.Revision}",["cr07a_codigo"]=share.Code,["cr07a_porcentaje"]=share.Percent,["cr07a_valor"]=share.Amount,["cr07a_revision"]=snapshot.Revision,["cr07a_estado"]=snapshot.Status,["cr07a_autor"]=author,["cr07a_GastoRef@odata.bind"]=$"/cr07a_gastodelaempresas({row.Id})",["cr07a_CentroRef@odata.bind"]=$"/cr07a_centrosdecosto({centers[share.Code].Id})"},Create:true));
         }
