@@ -82,6 +82,7 @@
       <RootComponent type="1" schemaName="cr07a_contratosboris" behavior="1" />
       <RootComponent type="1" schemaName="cr07a_productoscopiers" behavior="1" />
       <RootComponent type="1" schemaName="cr07a_salesperformancerecord" behavior="1" />
+      <RootComponent type="20" id="{130fe8d5-4eee-f111-84e9-6045bd3b7fa5}" behavior="0" />
       <RootComponent type="61" schemaName="cr07a_/sharedCostCenters.js" behavior="0" />
       <RootComponent type="62" schemaName="cr07a_7c0d05b2" behavior="0" />
       <RootComponent type="80" schemaName="cr07a_138041cb" behavior="0" />
@@ -117,6 +118,10 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="cr07a_facturacion" displayName="Facturacion" solution="Active" />
+        <Dependent type="1" schemaName="cr07a_centrodecosto" displayName="Centro de costo" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="cr07a_facturacion" displayName="Facturacion" solution="Active" />
         <Dependent type="62" schemaName="cr07a_7c0d05b2" />
       </MissingDependency>
       <MissingDependency>
@@ -130,6 +135,10 @@
       <MissingDependency>
         <Required type="1" schemaName="cr07a_gastodelaempresa" displayName="Gasto de la Empresa" solution="Active" />
         <Dependent type="80" schemaName="cr07a_138041cb" displayName="Gerencia" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="cr07a_gastodistribucion" displayName="Distribucion del gasto" solution="Active" />
+        <Dependent type="1" schemaName="cr07a_centrodecosto" displayName="Centro de costo" />
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="cr07a_incapacidad" displayName="Incapacidad" solution="Active" />

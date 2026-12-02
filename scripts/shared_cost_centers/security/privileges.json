@@ -1,0 +1,12 @@
+{
+  "Privileges": [
+    {
+      "PrivilegeId": "2ca99e93-8574-4d2a-be36-f4d0c231c4d3",
+      "Depth": "Global"
+    },
+    {
+      "PrivilegeId": "8173c568-1989-4703-9314-bf6538804281",
+      "Depth": "Global"
+    }
+  ]
+}

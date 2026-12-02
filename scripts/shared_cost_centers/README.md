@@ -57,3 +57,30 @@ protecciones de reintento. No emiten facturas reales ni envian correos.
 
 Los scripts anteriores de opciones locales tienen deshabilitados sus comandos
 de escritura para evitar reinstalar la configuracion reemplazada.
+
+## Acceso para seleccionar centros de costo
+
+El 2026-12-02 se creo el rol `Centros de costo - Seleccion`
+(`130fe8d5-4eee-f111-84e9-6045bd3b7fa5`) dentro de esta solucion. Tiene solamente
+`prvReadcr07a_CentroDeCosto` y `prvAppendTocr07a_CentroDeCosto`, ambos a nivel
+Global porque el catalogo es organizacional. Los privilegios predeterminados
+ajenos al catalogo se retiraron antes de asignar el rol.
+
+Se asigno directamente a Daniel Vargas (`dvargas@digitaltechcolombia.com`,
+usuario `7de7889d-a8bd-f111-a05b-70a8a5a95cf5`) en Digital Tech Copiers (default).
+`security/role.json`, `security/privileges.json` y
+`security/daniel-assignment.json` conservan los cuerpos de las operaciones;
+los identificadores corresponden exclusivamente a este entorno.
+
+PAC no pudo resolver este entorno predeterminado para `admin assign-user`.
+La asignacion se hizo mediante Dataverse CLI y la relacion
+`systemuserroles_association`, y se verifico mediante una lectura independiente.
+Las lecturas con la identidad efectiva de Daniel confirmaron 35 centros activos,
+acceso Write/Append a Aeroviajes y los privilegios requeridos a nivel Global.
+No se modificaron registros de negocio.
+
+Daniel ya tenia Administrador del sistema y los privilegios efectivos antes
+del cambio. Este rol explicito no demuestra que faltara un permiso; queda
+pendiente confirmar en su sesion de Gerencia que desaparezca el candado del
+lookup en Productos CLOUD. El campo es obligatorio y requiere un centro para
+guardar el registro.

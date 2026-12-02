@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{130fe8d5-4eee-f111-84e9-6045bd3b7fa5}" name="Centros de costo - Seleccion" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendTocr07a_CentroDeCosto" level="Global" />
+    <RolePrivilege name="prvReadcr07a_CentroDeCosto" level="Global" />
+  </RolePrivileges>
+</Role>

@@ -1,0 +1,39 @@
+{
+  "verifiedOn": "2026-12-02",
+  "environment": "https://orgc79ca19c.crm2.dynamics.com/",
+  "user": "dvargas@digitaltechcolombia.com",
+  "systemuserid": "7de7889d-a8bd-f111-a05b-70a8a5a95cf5",
+  "roleid": "130fe8d5-4eee-f111-84e9-6045bd3b7fa5",
+  "rolePrivileges": [
+    {
+      "PrivilegeName": "prvReadcr07a_CentroDeCosto",
+      "PrivilegeId": "2ca99e93-8574-4d2a-be36-f4d0c231c4d3",
+      "Depth": "Global"
+    },
+    {
+      "PrivilegeName": "prvAppendTocr07a_CentroDeCosto",
+      "PrivilegeId": "8173c568-1989-4703-9314-bf6538804281",
+      "Depth": "Global"
+    }
+  ],
+  "assignedRoles": [
+    {
+      "name": "Environment Maker",
+      "roleid": "d58407f2-48d5-e711-a82c-000d3a37c848"
+    },
+    {
+      "name": "Administrador del sistema",
+      "roleid": "19cc9773-c5f3-ee11-a1fe-6045bd3b5b1d"
+    },
+    {
+      "name": "Basic User",
+      "roleid": "85d09773-c5f3-ee11-a1fe-6045bd3b5b1d"
+    },
+    {
+      "name": "Centros de costo - Seleccion",
+      "roleid": "130fe8d5-4eee-f111-84e9-6045bd3b7fa5"
+    }
+  ],
+  "businessRecordsModified": false,
+  "danielBrowserAcceptance": "pending"
+}
