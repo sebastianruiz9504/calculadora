@@ -786,7 +786,7 @@ public sealed partial class DataverseService : IDataverseService
 
         var safeQuery = EscapeOdataLiteral(query);
         var select = BuildProductSelectClause();
-        var filter = $"contains({ProductsDescriptionField},'{safeQuery}')";
+        var filter = $"statecode eq 0 and (cr07a_ishidden eq false or cr07a_ishidden eq null) and contains({ProductsDescriptionField},'{safeQuery}')";
         var relativeUrl = $"/api/data/v9.2/{ProductsEntitySetName}?$select={select}&$filter={Uri.EscapeDataString(filter)}&$top={top}";
 
         var json = await CallDataverseGetJsonAsync(relativeUrl, httpContext.User, ct);
